@@ -2,9 +2,11 @@
 
 Tableau de bord interactif pour le suivi des conflits, dépenses militaires, actualités et indicateurs géopolitiques. Produit par [Studio à Table](https://studioatable.fr).
 
-**Version courante** : `0.1.0` — cadrage Phase 2, bootstrap du projet.
+**Version courante** : `0.6.4` — documents de cadrage versionnés, agent distant.
 
-**URL cible** : [geopolitique.studioatable.fr](https://geopolitique.studioatable.fr) (à venir, déploiement en étape 7 de la roadmap Phase 2).
+**En ligne** : [geopolitique.studioatable.fr](https://geopolitique.studioatable.fr) depuis le 28/06/2026, en `noindex` jusqu'à la `1.0.0`.
+
+**Point d'entrée** : lire `docs/ETAT_PROJET.md` avant toute intervention. Il consigne l'état constaté, la hiérarchie de vérité entre documents et les incohérences connues.
 
 ---
 
@@ -18,7 +20,7 @@ Ce dépôt contient l'intégralité du code et de la donnée normalisée du tabl
 - `site/` — application statique HTML/JS/CSS + fond de carte
 - `docs/` — documentation méthodologique, sources, captures
 
-Les documents de cadrage (charte applicative, registre des 41 sources, décisions Phase 2) sont conservés dans le dossier parent du projet et référencés ici pour mémoire.
+Les documents de cadrage sont versionnés dans `docs/` depuis la `0.6.4` : `charte_application.md` (13 sections), `decisions_phase_2.md` (arbitrages), `ETAT_PROJET.md` (état constaté), `agent_geopolitique.md` (prompt de l'agent distant). Le registre des 41 sources qualifiées est dans `data/registry/sources.json`.
 
 ---
 

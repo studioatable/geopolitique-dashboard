@@ -6,81 +6,9 @@ Catégories d'entrées : `Ajouté` (Added), `Modifié` (Changed), `Déprécié` 
 
 ---
 
-## [0.6.3] — 2026-06-28 — Restructuration pour déploiement (étape 8 prep)
+## [Non publié] — Ingestion ACLED + visualisation des conflits (étape 7)
 
-### Modifié
-
-- **Restructuration des chemins** pour permettre de servir `site/` directement comme racine du sous-domaine `geopolitique.studioatable.fr` :
-  - `ingestion/france24.py` : sortie JSON dans `site/data/rss/` (au lieu de `data/rss/`)
-  - `ingestion/sipri_milex.py` : sortie JSON dans `site/data/defense/`
-  - `ingestion/acled.py` : sortie GeoJSON et agrégats dans `site/data/conflict/`
-  - `scripts/inspect_sipri.py` : lecture depuis `site/data/defense/`
-  - `site/app.js` : tous les `fetch` utilisent `data/...` (relatif à index.html) au lieu de `../data/...`
-- Migration des fichiers data existants vers la nouvelle structure (`site/data/rss/france24.json`, `site/data/defense/sipri_milex.json`).
-- `data/raw/`, `data/registry/`, `data/audit/` restent à la racine du repo (privés, non servis sur le web).
-
-### Ajouté
-
-- `site/.htaccess` pour o2switch — MIME type `application/geo+json`, gzip sur les types text/json/geo+json, cache navigateur calibré (statique 1 jour, données 0 sec pour respecter le cron), en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`, HSTS), `X-Robots-Tag: noindex` pour MVP, blocage des fichiers cachés et de `/raw/`.
-- `docs/email_acled_access_request.md` — draft FR + EN de la demande d'upgrade Research à ACLED (envoyé le 28/06/2026).
-- `docs/email_ucdp_token_request.md` — draft FR + EN de la demande de token API UCDP (envoyé le 28/06/2026, délai annoncé 3-5 jours ouvrés).
-
-### Notes
-
-- ACLED tier Open ne donne pas accès à l'API (confirmé par FAQ ACLED). Demande d'upgrade Research en cours.
-- UCDP API est aussi token-protégée depuis 2025-2026. Demande de token en cours.
-- En attendant les accès, l'indicateur "Conflits actifs" du dashboard reste grisé. Le bouton est désactivé proprement côté UI.
-- Phase de déploiement étape 8 : sous-domaine `geopolitique.studioatable.fr` créé sur o2switch (DocumentRoot `/home2/sid3/public_html/geopolitique.studioatable.fr`), clé SSH RSA 4096 `geopolitique` générée et autorisée.
-
----
-
-## [0.2.0] — 2026-05-15 — Script d'audit des sources (étape 2)
-
-### Ajouté
-
-- `scripts/audit_sources.py` — vérifie l'accessibilité HTTP des sources v1.0. Sortie JSON horodatée dans `data/audit/`.
-- `requirements.txt` — dépendance unique `requests`.
-- `data/registry/sources.json` — copie locale du registre des 41 sources qualifiées (source de vérité maître dans le dossier parent du projet).
-- `data/audit/audit_2026-05-15T141719Z.json` — premier rapport d'audit (avec anomalies détectées).
-
-### Modifié
-
-- Périmètre des sources actives v1.0 ajusté **après audit** (le premier audit du 15/05/2026 a détecté 2 anomalies utiles) :
-  - **AFP RSS retiré** : l'URL inscrite au registre est une page descriptive (HTTP 404). Remplacé par **France 24 RSS**, source ★★★ francophone également présente au registre.
-  - **ACLED reporté à l'étape 9** : `ConnectionError` sur l'endpoint API, à investiguer lors de la demande de clé API. Sources actives v1.0 = SIPRI MILEX + France 24 RSS + Natural Earth.
-
-### Documentation
-
-- `docs/sources_a_integrer.md` — liste de 5 sources retenues pour intégration ultérieure (PRIO, UN News, Correlates of War, OCDE Newsroom RSS, UN Data) + 2 sources écartées avec motif. Pas de fiches JSON créées tant qu'une release ne les active pas, conformément au principe de sobriété (pas de fiches dormantes).
-
-### Notes
-
-- L'audit valide concrètement sa raison d'être : 2 anomalies détectées avant codage d'ingestion.
-- Le script accepte HTTP 401/403 pour les sources avec authentification requise (mécanique conservée pour future ré-intégration ACLED).
-- Code de sortie 0 si toutes les sources OK ou OK_auth_required, 1 sinon.
-- Conforme à l'étape 1 du protocole de validation 5 étapes de la charte applicative.
-
----
-
-## [0.1.0] — 2026-05-15 — Cadrage Phase 2 et bootstrap
-
-### Ajouté
-
-- Structure initiale du dépôt : `ingestion/`, `scripts/`, `data/`, `site/`, `docs/`
-- Fichier `README.md` avec présentation projet, périmètre, sources v1.0 et instructions d'installation
-- Fichier `.gitignore` Python standard + protection `.env`
-- Fichier `.env.example` listant les variables attendues sans valeur
-- Licence `LICENSE.md` (PolyForm Noncommercial 1.0.0)
-
-### Notes
-
-- Aucune ingestion fonctionnelle à ce stade — étapes 2 à 5 de la roadmap Phase 2 à venir
-- Décisions structurantes (stack, frontières, sources v1.0, hébergement o2switch) consignées dans `decisions_phase_2.md` (dossier parent)
-- Charte applicative et registre des 41 sources conservés dans le dossier parent
-
----
-
-## [0.7.0] — 2026-05-15 — Ingestion ACLED + visualisation des conflits (étape 7)
+*Requalifié le 2026-08-02. Ce bloc était daté et numéroté `0.7.0` alors qu'aucun commit, aucun tag et aucune donnée ne portent cette version. Le code décrit ci-dessous existe bien dans le dépôt (arrivé avec le commit `7bc3669`, v0.6.3), mais l'ingestion n'a jamais tourné : le tier Open d'ACLED ne donne pas accès à l'API. `site/data/conflict/` est vide et l'indicateur « Conflits actifs » est grisé dans l'interface. Le numéro `0.7.0` reste disponible pour la release réelle de l'étape 7. Contenu conservé intégralement, il décrit fidèlement le code écrit.*
 
 Étape pivot du projet : remise des conflits au centre du dashboard.
 
@@ -110,6 +38,66 @@ Catégories d'entrées : `Ajouté` (Added), `Modifié` (Changed), `Déprécié` 
 - ACLED n'utilise plus de clé API statique depuis sa migration vers Drupal. Authentification = session cookie après POST `/user/login`. `.env` doit contenir `ACLED_EMAIL` et `ACLED_PASSWORD`.
 - Quota gratuit ACLED : 500 000 lignes/mois. Avec la fenêtre 90 jours, ~100k événements par téléchargement, et cache 24h, on est largement en dessous.
 - Les 3 catégories "non violentes" (Protests, Riots, Strategic developments) sont désactivées par défaut conformément à l'objectif "mesurer les conflits", mais reactivables en un clic.
+
+---
+
+## [0.6.4] — 2026-08-02 — Documents de cadrage versionnés et agent distant
+
+### Ajouté
+
+- `docs/ETAT_PROJET.md` — point d'entrée unique du projet. État constaté et vérifié au 2 août 2026, hiérarchie de vérité entre documents, incohérences documentaires connues, prochaines actions ordonnées. Seul fichier à relire au début de chaque session.
+- `docs/charte_application.md` — copie versionnée de la charte applicative en 13 sections, jusqu'ici conservée hors dépôt.
+- `docs/decisions_phase_2.md` — copie versionnée du document d'arbitrages Phase 2, jusqu'ici conservé hors dépôt.
+- `docs/agent_geopolitique.md` — prompt système de référence de l'agent « Géopolitique » (platform.claude.com), sa configuration et son historique de versions.
+
+### Modifié
+
+- `CHANGELOG.md` — blocs remis en ordre décroissant (le fichier alternait 0.6.3, 0.2.0, 0.1.0, puis 0.7.0 à 0.3.0).
+- `CHANGELOG.md` — le bloc `[0.7.0]` devient `[Non publié]`. Aucun commit ni tag ne portait cette version, aucune donnée ACLED n'existe. Contenu conservé.
+- `CHANGELOG.md` — section « Prochaines versions prévues » alignée sur la roadmap révisée du 15/05/2026 et sur l'état constaté (étape 8 faite).
+- `docs/decisions_phase_2.md` — statuts de la roadmap corrigés (étapes 7 à 10), décisions 10 à 12 ajoutées (publication des documents de cadrage, agent distant, priorité au cron), passage en version 1.1.
+- `README.md` — version courante, statut de mise en ligne, renvoi vers `docs/ETAT_PROJET.md`, localisation des documents de cadrage.
+- Hors dépôt : les exemplaires du dossier parent (`charte_application_geopolitique.md`, `decisions_phase_2.md`) portent désormais un avertissement de gel renvoyant vers `docs/`.
+
+### Vérifié le 2026-08-02
+
+- `https://geopolitique.studioatable.fr/` répond HTTP 200 et sert un `index.html` identique octet à octet à `site/index.html`. `about.html` répond 200. En-têtes `.htaccess` actifs (`noindex, nofollow`, `nosniff`, HSTS). **L'étape 8 est donc faite**, contrairement à ce qu'indiquait la roadmap.
+- Données servies figées au `2026-06-28T10:08Z`, soit 35 jours. Aucun cron n'est actif. Le flux France 24 présenté comme temps réel sert des dépêches vieilles de cinq semaines, ce qui contredit le principe 5 de la charte.
+- `data/registry/sources.json` est identique au registre maître `sources_geopolitiques.json` (empreinte MD5 identique, 54 117 octets). Aucune synchronisation nécessaire.
+
+### Notes
+
+- Le dépôt étant public, la charte, les arbitrages Phase 2 et la qualification des 41 sources deviennent publiquement lisibles. Décision prise le 02/08/2026, cohérente avec la décision 8 (dépôt public pour transparence méthodologique) sans y avoir été explicitement prévue.
+- `docs/email_acled_access_request.md` et `docs/email_ucdp_token_request.md`, annoncés dans le bloc 0.6.3, restent absents du dépôt. Les courriels ont été envoyés le 28/06, leurs brouillons n'ont pas été versionnés.
+- Aucun code applicatif modifié. Aucune donnée touchée.
+
+---
+
+## [0.6.3] — 2026-06-28 — Restructuration pour déploiement (étape 8 prep)
+
+### Modifié
+
+- **Restructuration des chemins** pour permettre de servir `site/` directement comme racine du sous-domaine `geopolitique.studioatable.fr` :
+  - `ingestion/france24.py` : sortie JSON dans `site/data/rss/` (au lieu de `data/rss/`)
+  - `ingestion/sipri_milex.py` : sortie JSON dans `site/data/defense/`
+  - `ingestion/acled.py` : sortie GeoJSON et agrégats dans `site/data/conflict/`
+  - `scripts/inspect_sipri.py` : lecture depuis `site/data/defense/`
+  - `site/app.js` : tous les `fetch` utilisent `data/...` (relatif à index.html) au lieu de `../data/...`
+- Migration des fichiers data existants vers la nouvelle structure (`site/data/rss/france24.json`, `site/data/defense/sipri_milex.json`).
+- `data/raw/`, `data/registry/`, `data/audit/` restent à la racine du repo (privés, non servis sur le web).
+
+### Ajouté
+
+- `site/.htaccess` pour o2switch — MIME type `application/geo+json`, gzip sur les types text/json/geo+json, cache navigateur calibré (statique 1 jour, données 0 sec pour respecter le cron), en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`, HSTS), `X-Robots-Tag: noindex` pour MVP, blocage des fichiers cachés et de `/raw/`.
+- `docs/email_acled_access_request.md` — draft FR + EN de la demande d'upgrade Research à ACLED (envoyé le 28/06/2026).
+- `docs/email_ucdp_token_request.md` — draft FR + EN de la demande de token API UCDP (envoyé le 28/06/2026, délai annoncé 3-5 jours ouvrés).
+
+### Notes
+
+- ACLED tier Open ne donne pas accès à l'API (confirmé par FAQ ACLED). Demande d'upgrade Research en cours.
+- UCDP API est aussi token-protégée depuis 2025-2026. Demande de token en cours.
+- En attendant les accès, l'indicateur "Conflits actifs" du dashboard reste grisé. Le bouton est désactivé proprement côté UI.
+- Phase de déploiement étape 8 : sous-domaine `geopolitique.studioatable.fr` créé sur o2switch (DocumentRoot `/home2/sid3/public_html/geopolitique.studioatable.fr`), clé SSH RSA 4096 `geopolitique` générée et autorisée.
 
 ---
 
@@ -238,10 +226,59 @@ Catégories d'entrées : `Ajouté` (Added), `Modifié` (Changed), `Déprécié` 
 
 ---
 
-## Prochaines versions prévues (roadmap Phase 2)
+## [0.2.0] — 2026-05-15 — Script d'audit des sources (étape 2)
 
-- `0.8.0` — Cron serveur SAT actif (étape 8)
-- `0.9.0` — Ingestion ACLED + couche événements (étape 9)
-- `1.0.0` — Tests expert hostile + audit IA tierce + publication (étape 10)
+### Ajouté
+
+- `scripts/audit_sources.py` — vérifie l'accessibilité HTTP des sources v1.0. Sortie JSON horodatée dans `data/audit/`.
+- `requirements.txt` — dépendance unique `requests`.
+- `data/registry/sources.json` — copie locale du registre des 41 sources qualifiées (source de vérité maître dans le dossier parent du projet).
+- `data/audit/audit_2026-05-15T141719Z.json` — premier rapport d'audit (avec anomalies détectées).
+
+### Modifié
+
+- Périmètre des sources actives v1.0 ajusté **après audit** (le premier audit du 15/05/2026 a détecté 2 anomalies utiles) :
+  - **AFP RSS retiré** : l'URL inscrite au registre est une page descriptive (HTTP 404). Remplacé par **France 24 RSS**, source ★★★ francophone également présente au registre.
+  - **ACLED reporté à l'étape 9** : `ConnectionError` sur l'endpoint API, à investiguer lors de la demande de clé API. Sources actives v1.0 = SIPRI MILEX + France 24 RSS + Natural Earth.
+
+### Documentation
+
+- `docs/sources_a_integrer.md` — liste de 5 sources retenues pour intégration ultérieure (PRIO, UN News, Correlates of War, OCDE Newsroom RSS, UN Data) + 2 sources écartées avec motif. Pas de fiches JSON créées tant qu'une release ne les active pas, conformément au principe de sobriété (pas de fiches dormantes).
+
+### Notes
+
+- L'audit valide concrètement sa raison d'être : 2 anomalies détectées avant codage d'ingestion.
+- Le script accepte HTTP 401/403 pour les sources avec authentification requise (mécanique conservée pour future ré-intégration ACLED).
+- Code de sortie 0 si toutes les sources OK ou OK_auth_required, 1 sinon.
+- Conforme à l'étape 1 du protocole de validation 5 étapes de la charte applicative.
+
+---
+
+## [0.1.0] — 2026-05-15 — Cadrage Phase 2 et bootstrap
+
+### Ajouté
+
+- Structure initiale du dépôt : `ingestion/`, `scripts/`, `data/`, `site/`, `docs/`
+- Fichier `README.md` avec présentation projet, périmètre, sources v1.0 et instructions d'installation
+- Fichier `.gitignore` Python standard + protection `.env`
+- Fichier `.env.example` listant les variables attendues sans valeur
+- Licence `LICENSE.md` (PolyForm Noncommercial 1.0.0)
+
+### Notes
+
+- Aucune ingestion fonctionnelle à ce stade — étapes 2 à 5 de la roadmap Phase 2 à venir
+- Décisions structurantes (stack, frontières, sources v1.0, hébergement o2switch) consignées dans `decisions_phase_2.md` (dossier parent)
+- Charte applicative et registre des 41 sources conservés dans le dossier parent
+
+---
+
+## Prochaines versions prévues (roadmap Phase 2 révisée)
+
+- `0.7.0` — Ingestion ACLED réelle + couche événements (étape 7), conditionnée à l'obtention de l'accès API
+- `0.8.0` — Cron o2switch actif sur les ingestions, fin du gel des données (fragment de l'étape 10)
+- `0.9.0` — UCDP en source académique complémentaire (étape 9), conditionnée au token API
+- `1.0.0` — Tests expert hostile et décideur pressé, audit IA tierce, levée du `noindex`, publication (étape 10)
 - `1.1.0` — Ajout couche frontières ONU commutable
-- `1.2.0` — Ajout couche frontières "contrôle effectif"
+- `1.2.0` — Ajout couche frontières « contrôle effectif »
+
+*L'étape 8 (déploiement sur `geopolitique.studioatable.fr`) est faite depuis le 28/06/2026, vérifiée le 02/08/2026.*
