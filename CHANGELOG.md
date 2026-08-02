@@ -41,6 +41,24 @@ Catégories d'entrées : `Ajouté` (Added), `Modifié` (Changed), `Déprécié` 
 
 ---
 
+## [0.6.5] — 2026-08-02 — Correction du prompt de l'agent (v1.1)
+
+### Corrigé
+
+- `docs/agent_geopolitique.md` — la version 1.0 du prompt affirmait à l'agent qu'il ne pouvait pas exécuter de code. **C'est faux.** La console impose un environnement à chaque session : un conteneur Linux avec Python, git et les runtimes courants, dans lequel le dépôt est monté. La section 3 est réécrite en règles de vérification plutôt qu'en interdiction : nommer la commande et les données de tout test, distinguer un échantillon synthétique d'une ingestion réelle, ne jamais committer une sortie d'ingestion produite en bac à sable sans accord explicite.
+
+### Modifié
+
+- `docs/agent_geopolitique.md` — tableau de configuration complété : environnement `geopolitique-sandbox` (type cloud, réseau non restreint au démarrage, paquets pip du `requirements.txt`), dépôt monté en ressource, jeton GitHub fin limité à ce seul dépôt (`Contents` et `Pull requests` en écriture, rien d'autre), serveur MCP GitHub rendu facultatif car redondant avec le montage.
+- `docs/agent_geopolitique.md` — ajout du rappel que la barrière réelle n'est pas le prompt mais la portée du jeton et une règle de branche sur `main` sans liste de contournement.
+
+### Notes
+
+- Le prompt passe en version 1.1. La 1.0 reste consignée dans son historique, elle n'est pas effacée.
+- Erreur d'origine : j'avais supposé les limites de l'agent au lieu de les vérifier dans la documentation de la plateforme. Le champ « Environnement requis » de la console a levé le doute.
+
+---
+
 ## [0.6.4] — 2026-08-02 — Documents de cadrage versionnés et agent distant
 
 ### Ajouté

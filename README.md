@@ -2,7 +2,7 @@
 
 Tableau de bord interactif pour le suivi des conflits, dépenses militaires, actualités et indicateurs géopolitiques. Produit par [Studio à Table](https://studioatable.fr).
 
-**Version courante** : `0.6.4` — documents de cadrage versionnés, agent distant.
+**Version courante** : `0.6.5` — documents de cadrage versionnés, agent distant.
 
 **En ligne** : [geopolitique.studioatable.fr](https://geopolitique.studioatable.fr) depuis le 28/06/2026, en `noindex` jusqu'à la `1.0.0`.
 
