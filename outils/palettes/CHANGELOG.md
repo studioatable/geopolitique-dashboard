@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 2.0.0, 29/12/2026
+
+- Refonte de l’usage : cinq étapes au lieu d’une longue page, aperçu toujours visible à côté des réglages.
+- Changement : un premier code couleur recalcule toute la palette. Avant, les autres couleurs restaient celles de l’exemple.
+- Ajout : phrase d’explication après chaque changement, couleur d’avant sur chaque échantillon, bouton « Voir avant ».
+- Ajout : clic dans l’aperçu pour changer la couleur d’un élément, curseurs colorés, aperçu mobile.
+- Ajout : palette tirée d’une photo, avec pipette et photo dans l’aperçu.
+- Sécurité : exports sans script, images nettoyées de leurs données cachées, tailles limitées, liens isolés.
+- Corrections : une couleur vive n’est plus conseillée en fond, un stockage abîmé ne bloque plus la bibliothèque.
+- Les palettes enregistrées avec les versions 1.x s’ouvrent toujours.
+
 ## 1.2.0, 29/12/2026
 
 - Refonte du choix des couleurs : 96 palettes tirées et notées, six gardées. Secondaires pâles possibles.
