@@ -67,6 +67,8 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-size:15px;font-weight:50
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 #found{display:grid;gap:8px;margin-top:14px}
 #found div{display:grid;grid-template-columns:44px 80px 1fr;gap:10px;align-items:center;font-size:15px}#found i{height:44px;border-radius:4px}
+#tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}#tracks .b{display:flex;height:84px;border-radius:4px;overflow:hidden}#tracks .b i{flex:1}#tracks .b i:first-child{flex:3}#tracks .t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}#tracks .t b{flex:1 1 100%;font:500 20px/1.2 Lora,serif}
+#logoBox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}#logoBox img{display:block;max-width:160px;max-height:64px;background:#fff;padding:8px;border-radius:4px;border:1px solid var(--line)}
 /* couleurs de l'année */
 #annee h2{color:#E7C46A}#annee .note,#annee a{color:#d3d9dc}
 #yr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:600px}
@@ -108,7 +110,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 #showBar{position:fixed;bottom:16px;right:16px;z-index:3}#showBar button{background:#0b1317;color:#FAFAFA;border-color:#5a6870}
 @media(max-width:1080px){#props{grid-template-columns:repeat(3,minmax(0,1fr))}#props .b{height:150px}#crits{grid-template-columns:1fr 1fr}#crits>div:last-child{grid-column:span 2}#checks{grid-template-columns:repeat(4,minmax(0,1fr))}header h1{display:none}}
 @media(max-width:860px){#strip{grid-template-columns:repeat(6,1fr);height:auto}#strip>div{height:128px;grid-column:span 3}#strip>div:first-child{height:320px;grid-column:span 6}#strip>div:nth-child(n+4):nth-child(-n+6){grid-column:span 2}#strip .sw{padding:12px}#edit .wrap{grid-template-columns:1fr 1fr 1fr}#edit .wrap>div:first-child{grid-column:span 2}#yr,#boardGrid,#go{grid-template-columns:minmax(0,1fr)}#yBig{min-height:380px}#go .tabs{justify-content:flex-start}#shades .r{grid-template-columns:repeat(11,1fr);margin-bottom:18px}#shades h3{grid-column:1/-1;margin-bottom:8px}}
-@media(max-width:600px){#props,#checks{grid-template-columns:1fr 1fr}#yList button{flex-basis:45%}#yList.many button{flex-basis:30%}#crits,.two{grid-template-columns:minmax(0,1fr)}#crits>div:last-child{grid-column:auto}#edit .wrap{grid-template-columns:1fr 1fr}#edit .wrap>label:last-child{grid-column:span 2}#shades button{font-size:0}#pics{columns:2 120px}header .wrap{flex-wrap:wrap}header nav{order:3;flex:1 1 100%}html{scroll-padding-top:130px}header .main{margin-left:auto}#bCols button{font-size:0}}
+@media(max-width:600px){#tracks{grid-template-columns:minmax(0,1fr)}#props,#checks{grid-template-columns:1fr 1fr}#yList button{flex-basis:45%}#yList.many button{flex-basis:30%}#crits,.two{grid-template-columns:minmax(0,1fr)}#crits>div:last-child{grid-column:auto}#edit .wrap{grid-template-columns:1fr 1fr}#edit .wrap>label:last-child{grid-column:span 2}#shades button{font-size:0}#pics{columns:2 120px}header .wrap{flex-wrap:wrap}header nav{order:3;flex:1 1 100%}html{scroll-padding-top:130px}header .main{margin-left:auto}#bCols button{font-size:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!-- Ces deux blocs partent aussi dans la présentation exportée -->
@@ -120,6 +122,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 .mock .bt{display:inline-block;background:var(--principale);color:var(--sur-principale);padding:14px 24px;border-radius:4px;font-weight:700;margin:0 6px 8px 0}
 .mock .bt.s{background:transparent;color:var(--lien);box-shadow:inset 0 0 0 2px var(--lien)}
 .mock nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:22px clamp(20px,4vw,52px)}.mock nav b{margin-right:auto;font:600 22px Lora,serif}
+.mock .lg,.book .lg{display:inline-block;line-height:0}.mock .lg img,.book .lg img{display:block;max-width:min(220px,100%);max-height:56px}
 .mock .hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.mock .hero>div{padding:clamp(28px,5vw,72px) clamp(20px,4vw,52px);align-self:center}
 .mock .hero h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:20px}.mock .hero svg{width:100%;height:100%;min-height:300px;display:block}
 .mock .tag{display:inline-block;background:var(--accent);color:var(--sur-accent);border-radius:4px;padding:4px 12px;font-size:14px;font-weight:700;margin-bottom:20px}
@@ -147,8 +150,11 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 .book .sup{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,32px)}.book .sup i{display:block;height:34vh;border-radius:4px;margin-bottom:18px;box-shadow:inset 0 0 0 1px var(--bordure)}.book .sup .n{font-size:clamp(20px,1.9vw,30px)}.book .sup p{font-size:16px}
 .book .aa{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,32px)}.book .aa div>div:first-child{height:26vh;display:grid;place-items:center;font:500 clamp(44px,6vw,92px) Lora,serif;border-radius:4px;box-shadow:inset 0 0 0 1px var(--bordure);margin-bottom:14px}.book .aa p{font-size:16px}
 .book .full{padding:0;justify-content:stretch}.book .full .mock{flex:1;display:grid;align-content:center}
-.book .end{background:#0b1317;color:#FAFAFA}
-@media(max-width:700px){.book .prop{flex-direction:column}.book .prop>div{flex:none!important;min-height:200px}.book .prop section{min-height:170px}.book .sup,.book .aa{grid-template-columns:1fr 1fr}.book .sup i,.book .aa div>div:first-child{height:130px}}
+.book .cover .lg{align-self:flex-start;margin-bottom:24px}.book .cover .lg img{max-height:90px;max-width:300px}
+.book .cover.end{background:#0b1317;color:#FAFAFA}
+.book .tb{display:grid;grid-template-columns:4fr 2.4fr 1.6fr 1.2fr 1.2fr;height:58vh;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--bordure)}.book .tb div{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(12px,1.6vw,28px);font-size:16px}
+.book .cmp{display:grid;gap:clamp(16px,2.4vw,40px)}.book .cmp .mock{border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #d9d5d5;margin-bottom:14px}.book .cmp .cp{padding:clamp(18px,2.4vw,40px)}.book .cmp b{display:block;min-height:56px;font:600 20px Lora,serif}.book .cmp h3{font-size:clamp(24px,2.4vw,38px);margin:28px 0 24px}.book .cb{display:flex;height:18vh}
+@media(max-width:700px){.book .prop{flex-direction:column}.book .prop>div{flex:none!important;min-height:200px}.book .prop section{min-height:170px}.book .sup,.book .aa{grid-template-columns:1fr 1fr}.book .tb{grid-template-columns:1fr;height:auto}.book .tb div{min-height:96px}.book .cmp{grid-template-columns:1fr!important}.book .cb{height:80px}.book .sup i,.book .aa div>div:first-child{height:130px}}
 @media print{@page{size:297mm 167mm;margin:0}.book,.book *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.book .sheet{height:167mm;min-height:0;break-after:page;break-inside:avoid}.book .sheet:last-child{break-after:auto}.book .full .mock{zoom:.78}}
 </style>
 </head>
@@ -171,6 +177,8 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 <section class="band" style="padding-bottom:0"><div class="wrap">
 <div class="head"><div><h2>Six propositions</h2><p class="note" id="propNote"></p></div><div class="tabs"><button id="undo">Annuler</button><button id="redo">Rétablir</button><button id="gen" class="main">Six autres</button></div></div>
 <div id="props"></div>
+<div class="head" style="margin:44px 0 0"><div><h3 style="font:500 26px/1.2 Lora,serif;margin:0">Pistes à présenter</h3><p class="note" id="trNote" style="margin-top:8px"></p></div><div class="tabs"><button id="keep" class="main">Garder cette palette</button><button id="presentT">Comparer en plein écran</button></div></div>
+<div id="tracks"></div>
 </div></section>
 
 <section class="band" id="projet"><div class="wrap" id="crits">
@@ -186,6 +194,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 <label class="drop" id="drop"><input type="file" id="file" accept="image/*,.svg,.css,.html,.txt,.json">Déposer ou choisir un logo, une photo, une capture d’écran ou un fichier CSS</label>
 <label class="f">Codes couleur, CSS, HTML ou projet JSON<textarea id="code" spellcheck="false" placeholder="#CFA02A, rgb(5 49 68)…"></textarea></label>
 <button id="extract">Extraire les couleurs</button>
+<div id="logoBox" hidden></div>
 <div id="found"></div>
 <p class="note" style="margin-top:12px">Vos fichiers restent dans ce navigateur.</p>
 </div>
@@ -246,8 +255,8 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;align-content:cen
 </div></section>
 
 <section class="night band"><div class="wrap" id="go">
-<div><h2 style="color:#E7C46A">La présentation client</h2><p style="margin:0">Six planches plein écran : couverture, proportions, couleurs de soutien, mise en situation, lisibilité et thème sombre. Le fichier s’ouvre dans tout navigateur, puis s’imprime en PDF.</p></div>
-<div class="tabs"><button id="present2" class="main">Présenter en plein écran</button><button id="dlBook">Télécharger la présentation</button></div>
+<div><h2 style="color:#E7C46A">La présentation client</h2><p style="margin:0">Six planches plein écran : couverture, proportions, couleurs de soutien, mise en situation, lisibilité et thème sombre. Avec deux ou trois pistes gardées, un second document les compare. Chaque fichier s’ouvre dans tout navigateur, puis s’imprime en PDF.</p></div>
+<div class="tabs"><button id="present2" class="main">Présenter en plein écran</button><button id="dlBook">Télécharger la présentation</button><button id="dlTracks">Télécharger les pistes</button></div>
 </div></section>
 
 <section class="band" id="export"><div class="wrap">
@@ -315,8 +324,8 @@ const ok6=/^#[0-9a-f]{6}$/i;
 /* Marge de 5 degrés : l'arrondi en HEX déplace un peu la teinte */
 const shun=(h,c)=>[-5,0,5].some(d=>c.avoid.includes(family(mod(h+d))));
 function blocked(h,c){return shun(h,c)||c.rivals.some(x=>{const o=lch(x);return o.C>.03&&hd(o.H,h)<25})}
-/* c : critères ; locks : rôles imposés ; i : rang de la proposition */
-function propose(c,locks,seed,i){
+/* c : critères ; locks : rôles imposés ; i : rang de la proposition ; v : dosage de la secondaire et de l'accent */
+function propose(c,locks,seed,i,v={}){
  const r=rng(seed*31+i*977),j=a=>(r()-.5)*2*a,T=+c.target;
  const keys=Object.keys(HARM),hk=c.harmony!=='auto'?c.harmony:keys[(i+seed)%keys.length],[,o1,o2]=HARM[hk];
  const ms=c.moods.map(m=>MOODS[m]),avg=(k,d)=>ms.length?ms.reduce((s,m)=>s+m[k],0)/ms.length:d;
@@ -351,11 +360,37 @@ function propose(c,locks,seed,i){
  p.principale??=pick(L1,mC*(1+j(.15)),base,soft&&T<7?3:T);
  const PL=lch(p.principale).L;
  let L2=PL>.5?PL-.17:PL+.17;if(hk==='mono')L2=PL>.5?PL-.24:PL+.24;
- p.secondaire??=pick(clamp(L2,.22,.8),(grey&&hk==='mono'?0:mC*.75),slip(base+o1),3);
- p.accent??=hex(clamp(.74+j(.05)),(grey&&hk==='mono'?.02:Math.max(.09,mC*1.15)),slip(base+(hk==='mono'?j(8):o2)));
+ const g=grey&&hk==='mono';
+ p.secondaire??=v.pale&&!dk&&PL<.62?hex(.86,g?0:Math.min(.065,mC*.5),slip(base+o1)):pick(clamp(L2,.22,.8),(g?0:mC*(v.s??.75)),slip(base+o1),3);
+ p.accent??=hex(clamp((v.al??.74)+j(.05)),(g?.02:Math.max(.075,mC*(v.a??1.15))),slip(base+(hk==='mono'?j(8):o2)));
  for(const k of['secondaire','accent'])if(!locks[k]&&cr(on(p[k],p,T),p[k])<T)p[k]=reach(p[k],lch(p[k]).L>.62?'#000000':'#FFFFFF',T);
  return{pal:p,harm:hk,relaxed};
 }
+/* Note une palette : plus bas, mieux c'est. Règles de goût choisies pour cet outil, à ajuster ici */
+const WARM=['chaleureux','naturel','artisanal','luxe'],VIVID=['joyeux','energique','technique'],EARTH=['naturel','artisanal'];
+function score(p,c){
+ const [P,S,A]=RAMPS.map(k=>lch(p[k])),has=l=>c.moods.some(m=>l.includes(m)),cool=o=>o.H>165&&o.H<335,far=(a,b)=>hd(a.H,b.H);let s=0;
+ /* Jaune et olive assombris virent au kaki */
+ for(const[o,w]of[[P,1],[S,.8],[A,1]])if(o.H>62&&o.H<128&&o.L<.6&&o.C>.045)s+=w*(.6-o.L)*(has(EARTH)?2.5:7);
+ /* Accent froid et vif sur une base chaude, et inversement en ambiance chaude */
+ if(has(WARM)&&cool(A))s+=A.C*(cool(P)?3:9);
+ if(!cool(P)&&cool(A)&&!has(VIVID))s+=A.C*4;
+ /* Deux couleurs vives opposées se battent */
+ for(const[a,b]of[[P,S],[P,A],[S,A]]){const m=Math.min(a.C,b.C);if(far(a,b)>70)s+=Math.max(0,m-(has(VIVID)?.11:.075))*(far(a,b)>110?14:9)}
+ /* Rose ou violet acide en accent hors ambiance vive */
+ if(A.H>305&&A.H<360&&!has(VIVID)&&!has(['doux']))s+=A.C*3;
+ /* Une couleur domine, les clartés s'étagent */
+ if(S.C>P.C&&S.C>A.C)s+=.4;
+ s+=Math.max(0,.17-Math.abs(P.L-S.L))*4+Math.max(0,.12-Math.abs(S.L-A.L))*2;
+ for(let i=0;i<3;i++)for(let k=i+1;k<3;k++){const a=p[RAMPS[i]],b=p[RAMPS[k]];if(dE(a,b)<.12)s+=1;else for(const v in CVD)if(dE(sim(a,v),sim(b,v))<.09)s+=.25}
+ return s}
+/* Tire de nombreuses palettes, garde les six mieux notées et assez différentes */
+function suggest(c,locks,seed,n=6){
+ const r=rng(seed*101+7),pool=[];
+ for(let k=0;k<96;k++){const v=k<6?{}:{s:.35+r()*.6,a:.55+r()*.75,al:.66+r()*.16,pale:r()<.3},q=propose(c,locks,seed+Math.floor(k/6)*131,k%6,v);q.s=score(q.pal,c);pool.push(q)}
+ const out=[],apart=(a,b)=>dE(a.pal.principale,b.pal.principale)*1.2+dE(a.pal.secondaire,b.pal.secondaire)*.7+dE(a.pal.accent,b.pal.accent)*.5;
+ while(out.length<n){let best=null,bs=1e9;for(const q of pool){if(out.includes(q))continue;const near=out.reduce((m,o)=>Math.min(m,apart(o,q)),1),same=out.filter(o=>o.harm===q.harm).length,s=q.s+Math.max(0,.3-near)*7+(c.harmony==='auto'?same*.18:0);if(s<bs){bs=s;best=q}}out.push(best)}
+ return out}
 function dark(p,fix,T){const n=lch(p.texte),c=Math.min(n.C,.022),q={fond:hex(.18,c,n.H),surface:hex(.225,c,n.H),texte:hex(.96,Math.min(c,.008),n.H),discret:hex(.75,c,n.H),bordure:hex(.35,c,n.H)};
  Object.assign(q,fix);for(const k of['principale','secondaire','accent'])q[k]=fix[k]||reach(p[k],q.fond,3);
  if(!fix.discret)q.discret=reach(q.discret,q.surface,T);return q}
@@ -375,7 +410,7 @@ const STEPS=[50,100,200,300,400,500,600,700,800,900,950],LS=[.975,.945,.89,.82,.
 function shades(h){const o=lch(h);let at=0;LS.forEach((l,i)=>{if(Math.abs(l-o.L)<Math.abs(LS[at]-o.L))at=i});return LS.map((L,i)=>{if(i===at)return h.toUpperCase();const k=L>.6?Math.min(1,(1-L)/.36+.08):Math.min(1,.55+L*.8);return hex(L,o.C*k,o.H)})}
 const baseStep=h=>shades(h).indexOf(h.toUpperCase());
 function colorName(h){const{L,C,H}=lch(h);if(L>.97&&C<.02)return'Blanc';if(L<.2&&C<.04)return'Presque noir';if(C<.03)return L>.85?'Gris très clair':L>.6?'Gris clair':L>.4?'Gris':'Gris sombre';
- let n=HUES[family(H)][1];if(family(H)==='rose'&&L<.5)n=H>300&&H<350?'Prune':'Bordeaux';else if(family(H)==='rouge'&&L>.72)n='Rose';else if(H>35&&H<62&&L<.62&&C<.15&&L>.4)return'Terre cuite';else if(H>35&&H<100&&L<.55)n=H<62&&L>.4?'Terre cuite':L<.4?'Brun':'Ocre';else if(H>=100&&H<130)n='Vert olive';else if(H>=75&&H<100&&L<.78)n='Or';
+ let n=HUES[family(H)][1];if(family(H)==='rose'&&L<.5)n=H>300&&H<350?'Prune':'Bordeaux';else if(family(H)==='rouge'&&L>.72)n='Rose';else if(family(H)==='rouge'&&L<.48)n=L<.36?'Bordeaux':C<.12?'Grenat':'Rouge';else if(H>35&&H<62&&L<.62&&C<.15&&L>.4)return'Terre cuite';else if(H>35&&H<100&&L<.55)n=H<62&&L>.4?'Terre cuite':L<.4?'Brun':'Ocre';else if(H>=100&&H<130)n='Vert olive';else if(H>=75&&H<100&&L<.78)n='Or';
  return n+(L<.38?(n==='Prune'?' profonde':' profond'):L>.82?' pâle':C<.07?(n==='Prune'?' grisée':' grisé'):C>.18?' vif':'')}
 
 function parse(t){const m=new Map(),add=h=>{h=h.toUpperCase();m.set(h,(m.get(h)||0)+1)};
@@ -413,7 +448,7 @@ const xp={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function sheet(a,name){const k=Object.keys(LABEL);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="Tahoma,sans-serif"><rect width="1200" height="880" fill="#FFFFFF"/><text x="40" y="60" font-size="32" fill="#111111">${esc(name||'Palette')}</text>${k.map((r,i)=>{const x=40+i%4*285,y=90+(i>>2)*195;return`<rect x="${x}" y="${y}" width="265" height="120" fill="${a[r]}" stroke="#CCCCCC"/><text x="${x}" y="${y+144}" font-size="17" fill="#111111">${LABEL[r]}</text><text x="${x}" y="${y+166}" font-size="16" fill="#444444">${a[r]}</text>`}).join('')}</svg>`}
 /* Identifiants stables : une page garde ses liens d'un import à l'autre */
-const id7=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16).padStart(8,'0').slice(0,7)};
+const id8=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16).padStart(8,'0')},id7=s=>id8(s).slice(0,7);
 function kit(a,name,now=new Date()){const c=(i,t,k)=>({_id:i,title:t,color:a[k]}),title='Palette '+(name||'projet');
  return{'manifest.json':JSON.stringify({name:slug(title),title,description:'Couleurs globales uniquement.',author:'',version:'3.0',elementor_version:'4.5.0',created:now.toISOString().slice(0,19).replace('T',' '),thumbnail:false,site:'','site-settings':{theme:false,globalColors:true,globalFonts:false,themeStyleSettings:false,generalSettings:false,experiments:false}},null,2),
  'site-settings.json':JSON.stringify({content:[],settings:{system_colors:[c('primary','Principale','principale'),c('secondary','Secondaire','secondaire'),c('text','Texte','texte'),c('accent','Accent','accent')],custom_colors:Object.keys(LABEL).filter(k=>!['principale','secondaire','texte','accent'].includes(k)).map(k=>c(id7('palette-'+k),LABEL[k],k))},metadata:[]},null,2)}}
@@ -471,44 +506,55 @@ function board(lists,max=8){const out=[];lists.forEach((l,i)=>{const t=l.reduce(
  return out.map(o=>({hex:o.hex,n:o.im.size,s:o.s*Math.sqrt(o.im.size)})).sort((a,b)=>b.s-a.s).slice(0,max)}
 function trio(cols){const c=cols.map(x=>x.hex).filter(h=>lch(h).C>.035);if(!c.length)return null;const far=(h,...o)=>o.every(x=>dE(h,x)>.14),p=c.find(h=>cr(h,'#FFFFFF')>=3)||c[0],s=c.find(h=>far(h,p)),a=s&&c.filter(h=>far(h,p,s)).sort((x,y)=>lch(y).C-lch(x).C)[0];return{principale:p,...(s&&{secondaire:s}),...(a&&{accent:a})}}
 const vars=f=>Object.keys(LABEL).map(k=>`--${k}:${f[k]}`).join(';');
-function mock(kind,name){const n=esc(name||'Votre marque');return kind==='site'?`<nav><b>${n}</b><span>Accueil</span><span>Services</span><a>Contact</a></nav><div class="hero"><div><span class="tag">Nouveau</span><h2>Une phrase claire pour dire votre métier</h2><p>Un court texte de présentation, avec <a style="text-decoration:underline">un lien vers la suite</a>.</p><span class="bt">Demander un devis</span><span class="bt s">Voir les services</span></div><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--surface)" d="M0 0h400v340H0z"/><circle cx="286" cy="112" r="62" fill="var(--accent)"/><path fill="var(--bordure)" d="M0 214q90-84 190-36t210-36v198H0z"/><path fill="var(--secondaire)" d="M0 262q120-84 240-24t160-30v132H0z"/><path fill="var(--sur-secondaire)" opacity=".1" d="M0 262q120-84 240-24-90-10-130 102H0z"/><path fill="var(--principale)" d="M0 306q150-72 260-18t140-12v64H0z"/><path fill="var(--fond)" d="M92 212l42-36 42 36v66H92z"/><path fill="var(--surface)" d="M134 176l42 36v66h-42z"/><path fill="var(--principale)" d="M80 215l54-48 54 48-9 9-45-40-45 40zM123 244h22v34h-22z"/></svg></div><div class="tri">${['Conseil','Réalisation','Suivi'].map(t=>`<div><h3>${t}</h3><p>Deux lignes pour décrire ce service.</p></div>`).join('')}</div><div class="foot">Une question ? Écrivez-nous.</div>`
- :kind==='app'?`<div class="app"><div class="sd"><b>${n}</b><span>Tableau de bord</span><span>Clients</span><span>Factures</span></div><div class="ct"><div class="bx"><h3>Activité de la semaine</h3><div class="bars">${[45,70,55,90,62,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="bx st"><span style="color:var(--succes)">Enregistré</span><span style="color:var(--alerte)">À relire</span><span style="color:var(--erreur)">Champ manquant</span><span style="color:var(--info)">Information</span></div><div><span class="bt">Ajouter</span><span class="bt s">Exporter</span></div></div></div>`
- :`<div class="pr"><div class="fly"><div><h2>${n}</h2></div><div><h3>Portes ouvertes</h3><p>Un texte court pour présenter l’événement.</p></div><div>Entrée libre</div></div><div class="card"><span>${n}</span></div><div class="card"><b>Prénom Nom</b><span>Fonction<br><span style="color:var(--lien)">contact@exemple.fr</span></span></div></div>`}
+/* Logo : l = {src, tone, solid}. Sans contraste suffisant, il reçoit une plaque blanche ou noire */
+function logo(l,bg,alt){const pale=l.solid&&lum(l.solid)>.9,mul=pale&&lum(bg)>.8,plate=mul?'':l.solid||(cr(l.tone,bg)>=2?'':cr(l.tone,'#FFFFFF')>=2?'#FFFFFF':'#0B1317');
+ return`<span class="lg" style="${plate?`background:${plate};padding:10px 14px;border-radius:4px`:''}"><img src="${esc(l.src)}" alt="${alt}"${mul?' style="mix-blend-mode:multiply"':''}></span>`}
+function mock(kind,name,f,l){const n=esc(name||'Votre marque'),g=k=>l?logo(l,f[k],n):n;return kind==='site'?`<nav><b>${g('fond')}</b><span>Accueil</span><span>Services</span><a>Contact</a></nav><div class="hero"><div><span class="tag">Nouveau</span><h2>Une phrase claire pour dire votre métier</h2><p>Un court texte de présentation, avec <a style="text-decoration:underline">un lien vers la suite</a>.</p><span class="bt">Demander un devis</span><span class="bt s">Voir les services</span></div><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--surface)" d="M0 0h400v340H0z"/><circle cx="286" cy="112" r="62" fill="var(--accent)"/><path fill="var(--bordure)" d="M0 214q90-84 190-36t210-36v198H0z"/><path fill="var(--secondaire)" d="M0 262q120-84 240-24t160-30v132H0z"/><path fill="var(--sur-secondaire)" opacity=".1" d="M0 262q120-84 240-24-90-10-130 102H0z"/><path fill="var(--principale)" d="M0 306q150-72 260-18t140-12v64H0z"/><path fill="var(--fond)" d="M92 212l42-36 42 36v66H92z"/><path fill="var(--surface)" d="M134 176l42 36v66h-42z"/><path fill="var(--principale)" d="M80 215l54-48 54 48-9 9-45-40-45 40zM123 244h22v34h-22z"/></svg></div><div class="tri">${['Conseil','Réalisation','Suivi'].map(t=>`<div><h3>${t}</h3><p>Deux lignes pour décrire ce service.</p></div>`).join('')}</div><div class="foot">Une question ? Écrivez-nous.</div>`
+ :kind==='app'?`<div class="app"><div class="sd"><b>${g('principale')}</b><span>Tableau de bord</span><span>Clients</span><span>Factures</span></div><div class="ct"><div class="bx"><h3>Activité de la semaine</h3><div class="bars">${[45,70,55,90,62,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="bx st"><span style="color:var(--succes)">Enregistré</span><span style="color:var(--alerte)">À relire</span><span style="color:var(--erreur)">Champ manquant</span><span style="color:var(--info)">Information</span></div><div><span class="bt">Ajouter</span><span class="bt s">Exporter</span></div></div></div>`
+ :`<div class="pr"><div class="fly"><div><h2>${n}</h2></div><div><h3>Portes ouvertes</h3><p>Un texte court pour présenter l’événement.</p></div><div>Entrée libre</div></div><div class="card"><span>${g('principale')}</span></div><div class="card"><b>Prénom Nom</b><span>Fonction<br><span style="color:var(--lien)">contact@exemple.fr</span></span></div></div>`}
 const USE={principale:'Boutons, titres forts et grands aplats.',secondaire:'Blocs de rythme, pied de page, illustrations.',accent:'Une seule touche par écran.',fond:'La page elle-même.',surface:'Blocs posés sur le fond.',texte:'Titres et paragraphes.',discret:'Légendes et mentions.',bordure:'Champs et tableaux.'};
 /* Présentation client : a palette claire complète, b sombre complète */
-function book(a,b,name,T,date){const n=esc(name||'Votre marque'),rg=h=>rgb(h).map(v=>Math.round(v*255)).join(' '),sec=k=>`<section style="background:${a[k]};color:${on(a[k],a,4.5)}"><div class="n">${colorName(a[k])}</div><p>${LABEL[k]}. ${USE[k]}</p><p class="hx">${a[k]}, RVB ${rg(a[k])}</p></section>`,ch=checks(a,T),pick=[0,6,7,8].map(i=>ch[i]);
- return`<div class="book" style="${vars(a)}"><div class="sheet cover"><p>Proposition de palette, ${esc(date)}</p><h1>${n}</h1><p>Studio à Table, Samatan</p><div class="row">${['secondaire','accent','fond','surface','texte'].map(k=>`<i style="background:${a[k]}"></i>`).join('')}</div></div>
+function book(a,b,name,T,date,l){const n=esc(name||'Votre marque'),rg=h=>rgb(h).map(v=>Math.round(v*255)).join(' '),sec=k=>`<section style="background:${a[k]};color:${on(a[k],a,4.5)}"><div class="n">${colorName(a[k])}</div><p>${LABEL[k]}. ${USE[k]}</p><p class="hx">${a[k]}, RVB ${rg(a[k])}</p></section>`,ch=checks(a,T),pick=[0,6,7,8].map(i=>ch[i]);
+ return`<div class="book" style="${vars(a)}"><div class="sheet cover">${l?logo(l,a.principale,n):''}<p>Proposition de palette, ${esc(date)}</p><h1>${n}</h1><p>Studio à Table, Samatan</p><div class="row">${['secondaire','accent','fond','surface','texte'].map(k=>`<i style="background:${a[k]}"></i>`).join('')}</div></div>
 <div class="sheet prop"><div style="flex:60">${sec('fond')}</div><div style="flex:30">${sec('principale')}${sec('secondaire')}</div><div style="flex:18">${sec('accent')}</div></div>
 <div class="sheet"><h2>Les couleurs de soutien</h2><div class="sup">${['surface','texte','discret','bordure','lien'].map(k=>`<div><i style="background:${a[k]}"></i><div class="n">${LABEL[k]}</div><p>${USE[k]||'Toujours souligné dans un texte.'}</p><p class="hx">${a[k]}</p></div>`).join('')}</div></div>
-<div class="sheet full"><div class="mock" style="${vars(a)}">${mock('site',name)}</div></div>
+<div class="sheet full"><div class="mock" style="${vars(a)}">${mock('site',name,a,l)}</div></div>
 <div class="sheet"><h2>Des textes lisibles pour tous</h2><div class="aa">${pick.map(c=>`<div><div style="background:${c.bg};color:${c.fg}">Aa</div><div class="n">${fr(c.r)}:1</div><p>${c.name}, seuil ${fr(c.min,1)}:1${c.r<c.min?', à corriger':''}</p></div>`).join('')}</div><p style="margin-top:36px">Rapports de contraste calculés selon la norme WCAG 2.2.</p></div>
-<div class="sheet full"><div class="mock" style="${vars(b)}">${mock('site',name)}</div></div></div>`}
+<div class="sheet full"><div class="mock" style="${vars(b)}">${mock('site',name,b,l)}</div></div></div>`}
+const duo=p=>{const a=colorName(p.principale).toLowerCase(),b=colorName(p.secondaire).toLowerCase();return a===b?a:a+' et '+b};
+/* Comparaison de deux ou trois pistes, sur une couverture neutre pour n'en favoriser aucune */
+function bookTracks(l3,name,T,date,l){const n=esc(name||'Votre marque'),F=l3.map(p=>full(p,T)),AZ='ABC',ti=i=>`Piste ${AZ[i]}, ${duo(F[i])}`;
+ const bar=(a,ks)=>ks.map(k=>`<div style="background:${a[k]};color:${on(a[k],a,4.5)}"><b>${LABEL[k]}</b><span>${a[k]}</span></div>`).join('');
+ return`<div class="book" style="${vars(F[0])}"><div class="sheet cover end">${l?logo(l,'#0B1317',n):''}<p>Pistes de couleurs, ${esc(date)}</p><h1>${n}</h1><p>Studio à Table, Samatan</p><div class="row">${F.map(a=>['principale','secondaire','accent'].map((k,j)=>`<i style="flex:${3-j};background:${a[k]}"></i>`).join('')).join('')}</div></div>
+${F.map((a,i)=>`<div class="sheet trk" style="${vars(a)};background:var(--fond);color:var(--texte)"><h2>${ti(i)}</h2><div class="tb">${bar(a,['principale','secondaire','accent','surface','texte'])}</div></div><div class="sheet full"><div class="mock" style="${vars(a)}">${mock('site',name,a,l)}</div></div>`).join('')}
+<div class="sheet" style="background:#FAFAFA;color:#0B1317"><h2>Les pistes côte à côte</h2><div class="cmp" style="grid-template-columns:repeat(${F.length},1fr)">${F.map((a,i)=>`<div><div class="mock" style="${vars(a)}"><div class="cp"><b>${l?logo(l,a.fond,n):n}</b><h3>Une phrase claire pour dire votre métier</h3><span class="bt">Demander un devis</span></div><div class="cb">${['principale','secondaire','accent','surface'].map((k,j)=>`<i style="flex:${4-j};background:${a[k]}"></i>`).join('')}</div></div><p>${ti(i)}</p></div>`).join('')}</div></div></div>`}
 const bookDoc=(inner,name,css)=>`<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><title>Palette ${esc(name||'du projet')}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Lora:wght@500;600&amp;display=swap"><style>body{margin:0}${css}</style></head><body>${inner}</body></html>`;
-return{YEARS,STATUS,TRENDS,bestRole,near,searches,board,trio,vars,mock,book,bookDoc,USE,lch,hex,cr,dE,sim,CVD,reach,on,ROLES,HUES,MOODS,SECTORS,HARM,LABEL,STEPS,RAMPS,family,hd,propose,dark,full,checks,warnings,fr,shades,baseStep,colorName,parse,pixels,brief,xp,sheet,kit,ase,zip,slug,esc,ok6,blocked}
+return{YEARS,STATUS,TRENDS,bestRole,near,searches,board,trio,vars,logo,mock,book,bookTracks,duo,bookDoc,id8,USE,lch,hex,cr,dE,sim,CVD,reach,on,ROLES,HUES,MOODS,SECTORS,HARM,LABEL,STEPS,RAMPS,family,hd,propose,suggest,score,dark,full,checks,warnings,fr,shades,baseStep,colorName,parse,pixels,brief,xp,sheet,kit,ase,zip,slug,esc,ok6,blocked}
 })();
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),esc=E.esc,LS='sat-palettes-v1',LIB='sat-palettes-lib-v1',BRD='sat-palettes-planche-v1';
-const start=()=>({name:'',brief:'',crit:{sector:'tourisme',moods:['luxe','naturel'],want:[],avoid:[],rivals:[],harmony:'auto',force:1,neutral:'teinte',target:4.5},locks:{},seed:10,pick:0,pal:null,fix:{},prefix:'c'});
+const $=i=>document.getElementById(i),esc=E.esc,LS='sat-palettes-v1',LIB='sat-palettes-lib-v1',BRD='sat-palettes-planche-v1',LGS='sat-palettes-logos-v1';
+const start=()=>({name:'',brief:'',crit:{sector:'tourisme',moods:['luxe','naturel'],want:[],avoid:[],rivals:[],harmony:'auto',force:1,neutral:'teinte',target:4.5},locks:{},seed:10,pick:0,pal:null,fix:{},prefix:'c',logo:'',tracks:[]});
 const SAT={principale:'#0B1317',secondaire:'#BC534F',accent:'#CFA02A',fond:'#FAFAFA',surface:'#FFFFFF',texte:'#053144',discret:'#54595F',bordure:'#E7E2E2'};
 const SATD={fond:'#0B1317',surface:'#053144',texte:'#FAFAFA',discret:'#E7E2E2',bordure:'#54595F',principale:'#FAFAFA',secondaire:'#BC534F',accent:'#CFA02A'};
-let S,past=[],next=[],sel='principale',theme='clair',view='site',fmt='css',year='2027',ySel=0,pics=[],props=[],found=[],dl=null,timer;
+let S,past=[],next=[],sel='principale',theme='clair',view='site',fmt='css',year='2027',ySel=0,pics=[],props=[],found=[],logos={},cand=null,dl=null,timer;
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 /* Toute donnée relue (stockage, JSON collé) est contrôlée champ par champ */
 function clean(o){const d=start();if(!o||typeof o!=='object')return null;const c=o.crit||{},cols=x=>Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>k in E.ROLES&&E.ok6.test(v)).map(([k,v])=>[k,v.toUpperCase()])),inn=(a,m)=>Array.isArray(a)?a.filter(k=>Object.hasOwn(m,k)):[];
  d.name=String(o.name||'').slice(0,60);d.brief=String(o.brief||'').slice(0,2000);
  if(Object.hasOwn(E.SECTORS,c.sector))d.crit.sector=c.sector;d.crit.moods=inn(c.moods,E.MOODS).slice(0,3);d.crit.want=inn(c.want,E.HUES);d.crit.avoid=inn(c.avoid,E.HUES);d.crit.rivals=(Array.isArray(c.rivals)?c.rivals:[]).filter(x=>E.ok6.test(x)).slice(0,12);
  if(Object.hasOwn(E.HARM,c.harmony))d.crit.harmony=c.harmony;d.crit.force=Math.min(1.7,Math.max(.3,+c.force||1));if(['teinte','chaud','froid','pur'].includes(c.neutral))d.crit.neutral=c.neutral;d.crit.target=+c.target===7?7:4.5;
- d.locks=cols(o.locks);d.fix=cols(o.fix);d.seed=Math.abs(Math.trunc(+o.seed))||1;d.pick=[0,1,2,3,4,5].includes(o.pick)?o.pick:-1;d.prefix=E.slug(String(o.prefix||'c')).slice(0,12);const p=cols(o.pal);d.pal=Object.keys(p).length===8?p:null;return d}
+ d.locks=cols(o.locks);d.fix=cols(o.fix);d.seed=Math.abs(Math.trunc(+o.seed))||1;d.pick=[0,1,2,3,4,5].includes(o.pick)?o.pick:-1;d.prefix=E.slug(String(o.prefix||'c')).slice(0,12);d.logo=Object.hasOwn(logos,o.logo)?o.logo:'';d.tracks=(Array.isArray(o.tracks)?o.tracks:[]).map(cols).filter(x=>Object.keys(x).length===8).slice(0,3);const p=cols(o.pal);d.pal=Object.keys(p).length===8?p:null;return d}
 const mark=()=>{past.push(JSON.stringify(S));if(past.length>80)past.shift();next=[]};
 let lastKey='',lastAt=0;const markOnce=k=>{const n=Date.now();if(k!==lastKey||n-lastAt>900)mark();lastKey=k;lastAt=n};
 const T=()=>+S.crit.target;
 const cur=()=>theme==='sombre'?E.dark(S.pal,S.fix,T()):S.pal;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),2600)}
 async function copy(t,m='Copié'){try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Copie refusée par le navigateur. Sélectionnez le texte à la main.')}}
+const same=(a,b)=>Object.keys(E.ROLES).every(k=>a[k]===b[k]),lg=()=>logos[S.logo];
 /* take : reprend la proposition choisie comme palette */
-function build(take){props=[0,1,2,3,4,5].map(i=>E.propose(S.crit,S.locks,S.seed,i));if(take||!S.pal){if(S.pick<0)S.pick=0;S.pal=props[S.pick].pal;S.fix={}}}
+function build(take){props=E.suggest(S.crit,S.locks,S.seed);if(take||!S.pal){if(S.pick<0)S.pick=0;S.pal=props[S.pick].pal;S.fix={}}else S.pick=props.findIndex(q=>same(q.pal,S.pal))}
 function again(){if(Object.keys(S.locks).length===8)return toast('Toutes les couleurs sont verrouillées. Libérez-en une.');mark();S.seed=(S.seed*7+13)%99991;S.pick=0;build(true);draw()}
 function crit(f,key){key?markOnce(key):mark();f(S.crit);S.pick=0;build(true);draw()}
 function setRole(k,h,key){h=h.toUpperCase();key?markOnce(key):mark();if(theme==='sombre')S.fix={...S.fix,[k]:h};else{S.locks={...S.locks,[k]:h};S.pal={...S.pal,[k]:h};S.pick=-1;build(false)}draw()}
@@ -530,12 +576,12 @@ function draw(){
  const c=S.crit;for(const[i,v]of[['name',S.name],['brief',S.brief],['prefix',S.prefix],['rivals',c.rivals.join(', ')],['sector',c.sector],['harmony',c.harmony],['force',c.force],['neutral',c.neutral],['target',c.target]])if(document.activeElement!==$(i)||$(i).tagName==='SELECT')$(i).value=v;
  $('moods').innerHTML=Object.entries(E.MOODS).map(([k,m])=>chip(k,m[0],c.moods.includes(k))).join('');
  $('hues').innerHTML=Object.entries(E.HUES).map(([k,m])=>{const no=c.avoid.includes(k);return`<button data-k="${k}" aria-pressed="${c.want.includes(k)}" class="${no?'no':''}" ${no?`aria-label="${m[1]}, évitée"`:''}>${m[1]}</button>`}).join('');
- const all=Object.keys(S.locks).length===8;$('props').innerHTML=(all?[]:props).map((q,i)=>`<button data-p="${i}" aria-pressed="${S.pick===i}"><span class="b">${['principale','secondaire','accent','texte','surface'].map(k=>`<i style="background:${q.pal[k]}"></i>`).join('')}</span><span class="t"><b>${E.colorName(q.pal.principale)}</b><br>${E.HARM[q.harm][0]}</span></button>`).join('');
+ const all=Object.keys(S.locks).length===8;$('props').innerHTML=(all?[]:props).map((q,i)=>`<button data-p="${i}" aria-pressed="${S.pick===i}"><span class="b">${['principale','secondaire','accent','texte','surface'].map(k=>`<i style="background:${q.pal[k]}"></i>`).join('')}</span><span class="t"><b>${E.colorName(q.pal[S.locks.principale&&!S.locks.secondaire?'secondaire':'principale'])}</b><br>${E.HARM[q.harm][0]}</span></button>`).join('');
  const lk=Object.keys(S.locks);$('propNote').textContent=props[0].relaxed?'Vos exclusions écartent toutes les teintes prévues par les critères. L’outil a pris les plus libres.':all?'Toutes les couleurs sont verrouillées. Libérez-en une pour voir des variantes.':lk.length?`Couleurs gardées : ${lk.map(k=>E.ROLES[k].toLowerCase()).join(', ')}.`:'La barre d’espace en lance six autres. Verrouillez une couleur pour la garder.';
  $('vTabs').innerHTML=[['site','Site'],['app','Application'],['print','Imprimé']].map(([k,t])=>chip(k,t,view===k)).join('');
  $('tTabs').innerHTML=[['clair','Thème clair'],['sombre','Thème sombre']].map(([k,t])=>chip(k,t,theme===k)).join('');
  const v=$('view');for(const k in E.LABEL)v.style.setProperty('--'+k,f[k]);v.style.filter=$('cvd').value?`url(#f-${$('cvd').value})`:'';
- v.innerHTML=E.mock(view,S.name);
+ v.innerHTML=E.mock(view,S.name,f,lg());drawTracks();
  drawYear();drawPins();
  const ch=E.checks(p,T()),ko=ch.filter(x=>x.r<x.min).length;$('checkNote').textContent=(ko?`${ko} paire${ko>1?'s':''} sur ${ch.length} sous le seuil`:`Les ${ch.length} paires passent`)+`, thème ${theme}. Seuils WCAG 2.2 : ${E.fr(T(),1)}:1 pour les textes, 3:1 pour les boutons.`;
  $('checks').innerHTML=ch.map((x,i)=>`<div class="${x.r<x.min?'ko':''}"><i style="background:${x.bg};color:${x.fg}">Aa</i><span><b>${E.fr(x.r)}:1</b>${x.name}${x.r<x.min?', insuffisant':''}</span>${x.r<x.min&&x.fix?`<button data-f="${i}">Corriger</button>`:''}</div>`).join('');
@@ -546,6 +592,17 @@ function draw(){
  $('found').innerHTML=found.map((x,i)=>`<div><i style="background:${x.hex}"></i>${x.hex}<select data-i="${i}" id="found-${i}" aria-label="Rôle de ${x.hex}"><option value="">Non utilisée</option>${Object.entries(E.ROLES).map(([k,t])=>`<option value="${k}" ${S.locks[k]===x.hex?'selected':''}>${t}</option>`).join('')}</select></div>`).join('');
  put(LS,S);
 }
+/* Pistes gardées et logo */
+function drawTracks(){const l=S.tracks;$('trNote').textContent=l.length?`${l.length} piste${l.length>1?'s':''} sur trois.`+(l.length<2?' Gardez-en une seconde pour les comparer.':' Le client les voit dans le même ordre.'):'Gardez deux ou trois palettes pour les montrer côte à côte au client.';
+ $('presentT').disabled=$('dlTracks').disabled=l.length<2;$('keep').disabled=l.length>2||l.some(x=>same(x,S.pal));
+ $('tracks').innerHTML=l.map((x,i)=>`<div><div class="b">${['principale','secondaire','accent','surface','texte'].map(k=>`<i style="background:${x[k]}"></i>`).join('')}</div><div class="t"><b>Piste ${'ABC'[i]}, ${E.duo(x)}</b><button data-u="${i}">Reprendre</button><button data-z="${i}">Retirer</button></div></div>`).join('');
+ const c=lg();$('logoBox').hidden=!c&&!cand;$('logoBox').innerHTML=(c||cand?`<img src="${(c||cand).src}" alt="Logo du projet">`:'')+(c?'<button data-g="off">Retirer le logo</button>':'')+(cand&&(!c||cand.src!==c.src)?`<button data-g="on">${c?'Remplacer par le dernier fichier':'Montrer ce logo dans l’aperçu'}</button>`:'')}
+/* Vignette PNG rognée aux pixels visibles, avec le ton moyen et la couleur de fond si l'image est pleine */
+const logoOf=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image;im.onerror=()=>{URL.revokeObjectURL(u);no()};im.onload=()=>{try{const w=im.naturalWidth||300,h=im.naturalHeight||150,k=Math.min(/svg/.test(f.type)?9:1,600/Math.max(w,h)),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=Math.max(1,w*k);c.height=Math.max(1,h*k);x.drawImage(im,0,0,c.width,c.height);const W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data;let a=W,b=H,e=-1,g=-1,n=0,s=[0,0,0];
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4;if(d[o+3]<40)continue;a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);g=Math.max(g,j);n++;for(let q=0;q<3;q++)s[q]+=d[o+q]}
+ if(!n)return no();const hx=v=>'#'+v.map(y=>Math.round(y).toString(16).padStart(2,'0')).join('').toUpperCase(),t=document.createElement('canvas');t.width=e-a+1;t.height=g-b+1;t.getContext('2d').drawImage(c,a,b,t.width,t.height,0,0,t.width,t.height);
+ ok({src:t.toDataURL('image/png'),tone:hx(s.map(v=>v/n)),solid:n>W*H*.97?hx([...d.slice(0,3)]):''})}catch(z){no(z)}finally{URL.revokeObjectURL(u)}};im.src=u});
+const okLogo=l=>l&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(l.src)&&E.ok6.test(l.tone)&&(l.solid===''||E.ok6.test(l.solid));
 /* Couleurs de l'année */
 const yList=()=>year==='pantone'?E.YEARS.filter(y=>y.house==='Pantone'):E.YEARS.filter(y=>y.year===+year);
 const NOTE={2028:'Une seule annonce à ce jour. Les autres maisons publient entre l’été et décembre 2027.',2027:'Douze maisons, relevées le 28 décembre 2026. Le vert domine chez les fabricants de peinture. Pinterest n’a pas encore publié sa palette 2027.',2026:'Pantone choisit un blanc, Pinterest publie cinq couleurs avec leurs codes officiels.',pantone:'Trente couleurs Pantone depuis 2000, les années 2016 et 2021 en comptent deux.'};
@@ -569,9 +626,9 @@ async function addPics(files){const l=[...files].filter(f=>f.type.startsWith('im
 const load=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image;im.onload=()=>{const w=im.naturalWidth||200,h=im.naturalHeight||200,cv=(max,sm)=>{const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,w*k);c.height=Math.max(1,h*k);const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=sm;return[c,x]};
  const[c,x]=cv(220,false);x.drawImage(im,0,0,c.width,c.height);const cols=E.pixels(x.getImageData(0,0,c.width,c.height).data),[t,y]=cv(480,true);y.fillStyle='#fff';y.fillRect(0,0,t.width,t.height);y.drawImage(im,0,0,t.width,t.height);URL.revokeObjectURL(u);ok({cols,src:t.toDataURL('image/jpeg',.8)})};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
 const lockIn=o=>{mark();theme='clair';S.locks={...S.locks,...o};S.pal={...S.pal,...o};S.pick=0;build(Object.keys(S.locks).length<8);if(Object.keys(S.locks).length===8)S.pick=-1;draw()};
-const bookNow=()=>{const[a,b]=both();return E.book(a,b,S.name,T(),new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))};
-const bookFile=()=>E.bookDoc(bookNow(),S.name,$('mockcss').textContent+$('bookcss').textContent);
-const present=()=>{$('showIn').innerHTML=bookNow();$('show').showModal();$('show').scrollTop=0};
+const today=()=>new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),bookNow=()=>{const[a,b]=both();return E.book(a,b,S.name,T(),today(),lg())};
+const tracksNow=()=>E.bookTracks(S.tracks,S.name,T(),today(),lg()),wrap=x=>E.bookDoc(x,S.name,$('mockcss').textContent+$('bookcss').textContent),bookFile=()=>wrap(bookNow());
+const present=x=>{$('showIn').innerHTML=x;$('show').showModal();$('show').scrollTop=0};
 const out=(k,a,b)=>k==='projet'?JSON.stringify(S,null,2):E.xp[k](a,b,S.prefix,T(),S.name);
 function library(){const l=(get(LIB)||[]).map(clean).filter(x=>x?.pal);const row=(x,i,t)=>`<div><div class="b">${Object.keys(E.ROLES).map(k=>`<i style="background:${x.pal[k]}"></i>`).join('')}</div><div class="t"><b>${esc(t)}</b><button data-o="${i}">Ouvrir</button>${i<0?'':`<button data-d="${i}">Supprimer</button>`}</div></div>`;
  $('lib').innerHTML=l.map((x,i)=>row(x,i,x.name||'Sans nom')).join('')+row({pal:SAT},-1,'Studio à Table, charte 1.1');return l}
@@ -581,6 +638,7 @@ function use(list,src){found=list.slice(0,10);if(!found.length){draw();return to
  const main=found.find(x=>E.lch(x.hex).C>.04);if(main){mark();theme='clair';for(const k in S.locks)if(k==='principale')delete S.locks[k];S.locks={...S.locks,principale:main.hex};S.pick=0;build(true)}draw();toast(main?`${main.hex} devient la principale. Changez les rôles dans la liste.`:'Seulement des gris : attribuez les rôles dans la liste.')}
 function text(t,src){t=t.trim();if(t[0]==='{'){try{const o=JSON.parse(t);if(o.pal&&o.crit){const s=clean(o);if(s?.pal){mark();S=s;found=[];build(false);draw();return toast('Projet ouvert')}}}catch{}}use(E.parse(t),src)}
 async function read(f){if(!f)return;if(f.size>25e6)return toast('Fichier trop lourd : 25 Mo au plus.');
+ if(f.type.startsWith('image/'))cand=await logoOf(f).catch(()=>null);
  if(/svg/.test(f.type)||/\.(svg|css|html?|txt|json)$/i.test(f.name)){const t=await f.text();if(E.parse(t).length||!/svg/.test(f.type))return text(t,'ce fichier')}
  if(!f.type.startsWith('image/'))return toast('Format non pris en charge. Utilisez une image, un SVG ou un fichier CSS.');
  try{use((await load(f)).cols,'cette image')}catch{toast('Image illisible par ce navigateur. Essayez en PNG ou en JPEG.')}}
@@ -597,7 +655,11 @@ click('strip','l',k=>{mark();const p=cur();if(theme==='sombre'){const x={...S.fi
 $('eHex').addEventListener('input',e=>{let v=e.target.value.trim();if(v[0]!=='#')v='#'+v;if(E.ok6.test(v))setRole(sel,v,'hex'+sel)});$('eHex').addEventListener('blur',()=>draw());
 /* Les curseurs gardent leurs trois valeurs, même hors gamme sRGB */
 for(const i of['eL','eC','eH'])$(i).addEventListener('input',()=>{const v=E.hex(+$('eL').value,+$('eC').value,+$('eH').value);const h=[+$('eL').value,+$('eC').value,+$('eH').value];setRole(sel,v,'lch'+sel);['eL','eC','eH'].forEach((x,n)=>$(x).value=h[n])});
-$('gen').onclick=again;$('present').onclick=$('present2').onclick=present;$('showX').onclick=()=>$('show').close();
+$('gen').onclick=again;$('present').onclick=$('present2').onclick=()=>present(bookNow());$('presentT').onclick=()=>present(tracksNow());$('dlTracks').onclick=()=>save(file()+'-pistes.html',wrap(tracksNow()));
+$('keep').onclick=()=>{mark();S.tracks=[...S.tracks,{...S.pal}];draw();toast(`Piste ${'ABC'[S.tracks.length-1]} gardée`)};
+click('tracks','z',i=>{mark();S.tracks=S.tracks.filter((_,k)=>k!==+i);draw()});
+click('tracks','u',i=>{mark();const x=S.tracks[i];S.pal={...x};S.fix={};S.locks=Object.fromEntries(Object.entries(S.locks).filter(([k,v])=>x[k]===v));theme='clair';build(false);draw();toast('Piste reprise')});
+click('logoBox','g',v=>{mark();if(v==='off')S.logo='';else{const id=E.id8(cand.src);logos[id]=cand;S.logo=id;if(!put(LGS,logos))toast('Logo affiché, trop lourd pour être gardé après fermeture.')}draw()});$('showX').onclick=()=>$('show').close();
 $('dlBook').onclick=()=>save(file()+'-presentation.html',bookFile());
 click('yTabs','k',k=>{year=k;ySel=0;drawYear()});click('yList','y',i=>{ySel=+i;drawYear()});
 click('yBig','r',k=>{const l=yList(),y=l[ySel]||l[0];lockIn({[k]:y.hex});toast(`${y.name} en ${k}`)});
@@ -638,13 +700,13 @@ $('found').onchange=e=>{const x=found[e.target.dataset.i],k=e.target.value;mark(
 $('copy').onclick=()=>copy($('out').textContent);
 const both=()=>[E.full(S.pal,T()),E.full(E.dark(S.pal,S.fix,T()),T())],file=()=>E.slug(S.name);
 $('dlKit').onclick=()=>save(file()+'-elementor.zip',E.zip(E.kit(both()[0],S.name)));
-$('dlAll').onclick=()=>{const[a,b]=both();save(file()+'-palette.zip',E.zip({'palette.css':out('css',a,b),'theme.json':out('theme',a,b),'tailwind.css':out('tailwind',a,b),'jetons.json':out('tokens',a,b),'palette.md':out('md',a,b),'projet.json':out('projet'),'planche.svg':E.sheet(a,S.name),'nuancier.ase':E.ase(a),'presentation.html':bookFile(),'kit-elementor.zip':E.zip(E.kit(a,S.name))}))};
+$('dlAll').onclick=()=>{const[a,b]=both();save(file()+'-palette.zip',E.zip({'palette.css':out('css',a,b),'theme.json':out('theme',a,b),'tailwind.css':out('tailwind',a,b),'jetons.json':out('tokens',a,b),'palette.md':out('md',a,b),'projet.json':out('projet'),'planche.svg':E.sheet(a,S.name),'nuancier.ase':E.ase(a),'presentation.html':bookFile(),...(S.tracks.length>1?{'pistes.html':wrap(tracksNow())}:{}),'kit-elementor.zip':E.zip(E.kit(a,S.name))}))};
 $('save').onclick=()=>{const l=library();const i=S.name?l.findIndex(x=>x.name===S.name):-1;i>=0?l[i]=S:l.unshift(S);const ok=put(LIB,l);library();toast(ok?(S.name?`« ${S.name} » enregistrée`:'Palette enregistrée sans nom'):'Ce navigateur refuse l’enregistrement. Copiez le projet JSON.')};
 click('lib','o',i=>{mark();if(+i<0){S={...start(),name:'Studio à Table',prefix:'sat',locks:{...SAT},pal:{...SAT},fix:{...SATD},pick:-1}}else S=library()[i];theme='clair';build(false);draw();toast('Palette ouverte');scrollTo(0,0)});
 click('lib','d',i=>{const l=library();l.splice(i,1);put(LIB,l);library();toast('Palette supprimée')});
 new IntersectionObserver(l=>$('mini').classList.toggle('on',!l[0].isIntersecting)).observe($('strip'));
 $('filters').innerHTML=Object.entries(E.CVD).map(([k,m])=>`<filter id="f-${k}" color-interpolation-filters="linearRGB"><feColorMatrix values="${m.slice(0,3).join(' ')} 0 0 ${m.slice(3,6).join(' ')} 0 0 ${m.slice(6).join(' ')} 0 0 0 0 0 1 0"/></filter>`).join('');
-const boot=d=>{S=clean(d?.S)||clean(get(LS))||start();build(!S.pal);draw();library();const b=get(BRD);pics=Array.isArray(b)?b.filter(okPic).slice(0,12):[];drawBoard()};
+const boot=d=>{const g=get(LGS);for(const k in g||{})if(okLogo(g[k]))logos[k]=g[k];S=clean(d?.S)||clean(get(LS))||start();build(!S.pal);draw();{const u=[S,...library()].map(x=>x.logo);for(const k in logos)if(!u.includes(k))delete logos[k];put(LGS,logos)}const b=get(BRD);pics=Array.isArray(b)?b.filter(okPic).slice(0,12):[];drawBoard()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>

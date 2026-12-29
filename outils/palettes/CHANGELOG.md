@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.0, 29/12/2026
+
+- Refonte du choix des couleurs : 96 palettes tirées et notées, six gardées. Secondaires pâles possibles.
+- Ajout : logo du client dans l’aperçu et les présentations.
+- Ajout : jusqu’à trois pistes gardées, comparées en plein écran ou dans un fichier HTML.
+- Correction : les rouges sombres prennent leur vrai nom, grenat ou bordeaux.
+- Les palettes enregistrées s’ouvrent sans changement. Les six propositions affichées à côté sont nouvelles.
+
 ## 1.1.0, 28/12/2026
 
 - Ajout : couleurs de l’année 2026 à 2028 avec source, date et statut du HEX, archive Pantone depuis 2000.
