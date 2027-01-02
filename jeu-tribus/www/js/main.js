@@ -34,7 +34,7 @@ function menu() { const y = ui.querySelector('.page')?.scrollTop, same = ui.data
 function pageFight() {
   const a = store.arena(), A = ARENAS[a], N = ARENAS[a + 1], ro = store.rankedOpen();
   return h('div.mid', {}, h('div.home-title', {}, logo()),
-    h('div.arena', {}, h('h2', {}, A.name), bar(N ? (S().trophies - A.at) / (N.at - A.at) : 1, N ? `${num(S().trophies)} / ${num(N.at)} trophées` : 'Dernière arène atteinte'), store.learning() > 0 && h('p.learn', {}, `Apprentissage : match ${store.learning()} sur ${LEARN}, voisins calmes`)),
+    h('div.arena', {}, h('small.ver', {}, 'v' + VERSION), h('h2', {}, A.name), bar(N ? (S().trophies - A.at) / (N.at - A.at) : 1, N ? `${num(S().trophies)} / ${num(N.at)} trophées` : 'Dernière arène atteinte'), store.learning() > 0 && h('p.learn', {}, `Apprentissage : match ${store.learning()} sur ${LEARN}, voisins calmes`)),
     h('div.chests', {}, Object.entries(CHESTS).map(([k, c]) => { const n = S().chests[k]; return h('button.chest', { class: n ? 'on' : 'none', disabled: !n, 'aria-label': `${c.name}, ${n} à ouvrir`, onclick: tap(() => openChest(k)) }, img('coffre-' + k), h('span', {}, n ? 'Ouvrir !' : c.name), n > 0 && h('span.dot', {}, String(n))); })),
     h('div.go', {}, h('button.btn.cream', { onclick: tap(training) }, 'Essai', h('small', {}, 'sans enjeu')), h('button.btn.big', { id: 'play', onclick: tap(() => start('normal')) }, h('span', {}, 'Combat !')), h('button.btn.blue', { onclick: tap(ro ? rankedIntro : () => open([h('h2', {}, 'Mode classé'), h('p', {}, `Il s’ouvre au niveau de chef ${RANKED_LEVEL}. Améliore tes cartes pour monter de niveau.`)])) }, 'Classé', h('small', {}, ro ? `${num(S().ranked)} pts` : `niveau ${RANKED_LEVEL}`))));
 }

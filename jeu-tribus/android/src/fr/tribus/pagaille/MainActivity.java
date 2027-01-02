@@ -67,7 +67,10 @@ public class MainActivity extends Activity {
                 try {
                     AssetManager a = getAssets();
                     WebResourceResponse ok = new WebResourceResponse(mime(path), "utf-8", a.open("www" + path, AssetManager.ACCESS_STREAMING));
-                    ok.setResponseHeaders(Collections.singletonMap("X-Content-Type-Options", "nosniff"));
+                    java.util.Map<String, String> head = new java.util.HashMap<String, String>();
+                    head.put("X-Content-Type-Options", "nosniff");
+                    head.put("Cache-Control", "no-store"); // une mise à jour ne doit jamais afficher une ancienne copie
+                    ok.setResponseHeaders(head);
                     return ok;
                 } catch (IOException e) { /* fichier absent : 404 ci-dessous */ }
             }

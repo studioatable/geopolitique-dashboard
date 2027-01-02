@@ -1,5 +1,5 @@
 // Toutes les données du jeu. Aucune logique ici : sim.js lit ces tables.
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 
 // ---- Règles du match -------------------------------------------------------
 export const RULES = {

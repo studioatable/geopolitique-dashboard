@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.2.1 (2 janvier 2027)
+
+- Numéro de version affiché sur l’accueil.
+- L’application et la page jouable ne peuvent plus afficher une ancienne copie après une mise à jour.
+
 ## 1.2.0 (2 janvier 2027)
 
 - Difficulté : le voisin suit tes résultats. Il monte après une victoire, descend après une défaite.
