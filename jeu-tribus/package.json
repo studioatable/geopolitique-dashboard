@@ -1,0 +1,2 @@
+{ "name": "tribus-en-pagaille", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "test": "node --test tests/", "balance": "node tests/balance.mjs", "start": "python3 -m http.server 8123 -d www" } }

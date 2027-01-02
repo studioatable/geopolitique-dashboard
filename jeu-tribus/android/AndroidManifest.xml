@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aucune permission : l'application ne peut ni aller sur internet, ni lire le téléphone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.tribus.pagaille" android:versionCode="1" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+  <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+  <application android:label="@string/app" android:icon="@mipmap/ic" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true" android:isGame="true" android:theme="@style/Jeu">
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+    <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+    </activity>
+  </application>
+</manifest>

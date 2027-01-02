@@ -1,0 +1,1 @@
+package android.webkit; /** Classe d’Android 8, absente du SDK de compilation (API 23). Sert à compiler, jamais embarquée. */ public abstract class RenderProcessGoneDetail { public abstract boolean didCrash(); }
