@@ -1,4 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { SLOTS, TOWERS } from '../www/js/sim.js';
 import { Battle, TICK } from '../www/js/sim.js'; import { Bot } from '../www/js/ai.js'; import { Store, sanitize, cleanName, CARD_IDS } from '../www/js/save.js';
 import { RULES as R, UNITS, ARENAS, UNIT_BUFFS, SPELLS, HEROES, TROOPS } from '../www/js/data.js';
 const cfg = o => ({ levels: {}, deck: ['poele', 'mamie', 'sarbacane', 'piment', 'tortue', 'ptero', 'tisane', 'pasteque'], heroes: ['barbak', 'oracle'], spells: ['meteore', 'gel'], hallLevel: 1, ...o });
@@ -45,4 +46,20 @@ test('coffre quotidien : un seul par jour, même si l’horloge recule', () => {
 test('aucune publicité, aucun achat, aucun appel réseau dans le code', () => {
   const dir = new URL('../www/', import.meta.url); const files = fs.readdirSync(new URL('js/', dir)).map(f => 'js/' + f).concat('index.html', 'css/style.css');
   for (const f of files) { const t = fs.readFileSync(new URL(f, dir), 'utf8'); assert.doesNotMatch(t, /https?:\/\/(?!www\.w3\.org)|XMLHttpRequest|WebSocket|sendBeacon|EventSource|admob|adsense|applovin|unityads|doubleclick|analytics|\beval\(|new Function|document\.write/i, f); }
+});
+
+test('placement : aucun chevauchement, tours devant le camp, tout reste dans le cadre', () => {
+  for (const dir of [1, -1]) {
+    const at = [...SLOTS.map(([x, b]) => ({ n: 'bât', x: x * dir, z: (13 + b) * dir, r: 1 })), ...TOWERS.map(([x, b]) => ({ n: 'tour', x, z: (13 + b) * dir, r: 0.8 })), { n: 'hall', x: 0, z: 13 * dir, r: 1.6 }, { n: 'mine', x: 4.7 * dir, z: 13 * dir, r: 1 }];
+    for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) assert.ok(Math.hypot(at[i].x - at[j].x, at[i].z - at[j].z) >= at[i].r + at[j].r, `${at[i].n} ${i} touche ${at[j].n} ${j}`);
+    const front = Math.min(...at.filter(a => a.n !== 'tour').map(a => a.z * dir)); for (const a of at) { assert.ok(Math.abs(a.x) + a.r <= 6.15); if (a.n === 'tour') assert.ok(a.z * dir < front); }
+  }
+});
+test('tours : pose du côté menacé, renfort à la troisième carte, dégâts de groupe', () => {
+  const c = { levels: {}, deck: [], heroes: ['barbak'], spells: ['meteore', 'rage'], perks: [], hallLevel: 1 }, b = new Battle({ seed: 3, sides: [c, c] }), s = b.sides[0];
+  const buy = () => { s.gold = 999; s.hand = [{ key: 'tower', kind: 'tower', cost: 100 }]; return b.pick(0, 0); };
+  b.spawn(1, 'cogneur', 4, 5); assert.ok(buy()); assert.ok(s.towers[0].x > 0, 'la menace vient de droite'); assert.ok(buy()); assert.ok(s.towers[1].x < 0);
+  for (const t of s.towers) t.hp = 10; assert.ok(buy()); assert.equal(s.towers.filter(t => t.lvl === 2).length, 1); assert.ok(s.towers.find(t => t.lvl === 2).hp > 1500);
+  for (let i = 0; i < 3; i++) assert.ok(buy()); assert.ok(!buy(), 'au maximum, la carte est refusée et l’or reste'); assert.equal(s.gold, 999);
+  const grp = [0, 1, 2].map(i => b.spawn(1, 'cogneur', 3 + i * 0.5, 4)); for (let i = 0; i < 60; i++) b.step(); assert.ok(grp.filter(u => u.hp < u.maxHp).length >= 2);
 });

@@ -14,6 +14,9 @@ const PATHS = {
   pause: [['path', { d: 'M8 5v14M16 5v14', stroke: 'currentColor', 'stroke-width': 4.5, 'stroke-linecap': 'round' }]],
   bulle: [['path', { d: 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', fill: 'currentColor' }], ['path', { d: 'M8 10.500h.01M12 10.500h.01M16 10.500h.01', stroke: '#4a2413', 'stroke-width': 3, 'stroke-linecap': 'round' }]],
   croix: [['path', { d: 'M6 6l12 12M18 6L6 18', stroke: 'currentColor', 'stroke-width': 4, 'stroke-linecap': 'round' }]],
+  coeur: [['path', { d: 'M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3-2 7-10 13z', fill: 'currentColor' }]],
+  eclair: [['path', { d: 'M14 1L4 14h6l-2 9 11-14h-7z', fill: 'currentColor' }]],
+  etoile: [['path', { d: 'M12 1.500l3.200 6.800 7.300.9-5.400 5 1.500 7.300-6.600-3.700-6.600 3.700 1.500-7.300-5.400-5 7.300-.9z', fill: 'currentColor' }]],
   plus: [['path', { d: 'M12 20V6M6 11l6-6 6 6', fill: 'none', stroke: 'currentColor', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]],
   cadenas: [['path', { d: 'M7 11V8a5 5 0 0 1 10 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': 3 }], ['rect', { x: 4, y: 10, width: 16, height: 11, rx: 3, fill: 'currentColor' }]],
 };

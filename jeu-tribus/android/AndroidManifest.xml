@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Aucune permission : l'application ne peut ni aller sur internet, ni lire le téléphone. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.tribus.pagaille" android:versionCode="1" android:versionName="1.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.tribus.pagaille" android:versionCode="2" android:versionName="1.1.0">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
   <uses-feature android:glEsVersion="0x00030000" android:required="true" />
   <application android:label="@string/app" android:icon="@mipmap/ic" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true" android:isGame="true" android:theme="@style/Jeu">

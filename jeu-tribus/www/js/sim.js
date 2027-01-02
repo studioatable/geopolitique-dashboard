@@ -7,8 +7,9 @@ export function rng(seed) { // mulberry32
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 export const TICK = 1 / 20;
-const SLOTS = [[-2.9, 1], [-5, 0.9], [-4.9, -1.5], [4.9, -1.6]]; // [x, recul par rapport au Hall]
-const TOWERS = [[-2.2, -4.4], [2.2, -4.4]];
+// Emplacements, [x, recul par rapport au Hall]. Les bâtiments forment un éventail devant le Hall, les tours gardent l'entrée du camp.
+export const SLOTS = [[-3.1, 0.2], [-5, -1.1], [-3.3, -2.8], [5, -2.6]];
+export const TOWERS = [[-2.3, -5.2], [3.6, -5.2]]; // de part et d'autre du chemin
 const HALL_R = 1.6, MINE_X = 4.7;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
@@ -51,7 +52,7 @@ export class Battle {
     while (s.hand.length < 3) s.hand.push({ key: 'snack' + s.hand.length, kind: 'snack', cost: COST.snack });
   }
   cardUsable(s, c) {
-    if (c.kind === 'tower') return s.towers.filter(t => t.hp > 0).length < R.maxTowers;
+    if (c.kind === 'tower') { const up = s.towers.filter(t => t.hp > 0); return up.length < R.maxTowers || up.some(t => t.lvl < R.towerMax); }
     return true;
   }
   pick(side, idx) {
@@ -116,12 +117,19 @@ export class Battle {
   #addMiner(s, delay) {
     s.miners.push({ id: this.nid++, side: s.i, x: 1.2 * s.dir, z: s.hall.z, hp: R.minerHp, state: 'go', wait: delay, lane: (s.miners.length % 4) * 0.45 - 0.7, carry: false, freeze: 0, dead: 0 });
   }
+  #towerHp(s, lvl) { return R.towerHp * this.spellMult(s) * (1 + R.towerGrow * this.t / 60) * (1 + R.towerLvl * (lvl - 1)); }
+  #towerDmg(t) { return R.towerDmg * this.spellMult(this.sides[t.side]) * (1 + R.towerGrow * this.t / 60) * (1 + R.towerLvl * (t.lvl - 1)); }
   #addTower(s, instant) {
-    const k = TOWERS.findIndex((_, j) => !s.towers.some(t => t.slot === j && t.hp > 0));
-    if (k < 0) return;
-    const hp = R.towerHp * levelMult(s.cfg.hallLevel || 1);
+    const free = TOWERS.map((_, j) => j).filter(j => !s.towers.some(t => t.slot === j && t.hp > 0));
+    if (!free.length) { // deux tours debout : la carte répare et renforce la plus faible
+      const t = s.towers.filter(o => o.hp > 0 && o.lvl < R.towerMax).sort((a, b) => a.lvl - b.lvl || a.hp / a.maxHp - b.hp / b.maxHp)[0];
+      if (t) { t.lvl++; t.hp = t.maxHp = this.#towerHp(s, t.lvl); this.emit('built', { side: s.i, x: t.x, z: t.z }); } return;
+    }
+    // La tour se pose du côté où la menace est la plus proche.
+    const near = this.units.reduce((m, u) => u.side !== s.i && u.hp > 0 && (!m || u.z * s.dir > m.z * s.dir) ? u : m, null);
+    const k = near ? free.sort((a, b) => Math.abs(TOWERS[a][0] - near.x) - Math.abs(TOWERS[b][0] - near.x))[0] : free[0], hp = this.#towerHp(s, 1);
     s.towers = s.towers.filter(t => t.hp > 0);
-    s.towers.push({ id: this.nid++, kind: 'tower', slot: k, side: s.i, x: TOWERS[k][0], z: s.hall.z + TOWERS[k][1] * s.dir, r: 0.8, hp, maxHp: hp, cd: 0, freeze: 0, build: instant ? 0 : R.buildTime });
+    s.towers.push({ id: this.nid++, kind: 'tower', slot: k, side: s.i, x: TOWERS[k][0], z: s.hall.z + TOWERS[k][1] * s.dir, r: 0.8, hp, maxHp: hp, cd: 0, freeze: 0, lvl: 1, build: instant ? 0 : R.towerBuild });
     s.stats.built++;
   }
   spawn(side, type, x, z, lvl) {
@@ -259,7 +267,7 @@ export class Battle {
     for (const u of this.units) if (u.side !== t.side && u.hp > 0) { const d = dist(u, t) - u.r; if (d < bd) { bd = d; best = u; } }
     if (!best) return;
     t.cd = R.towerCd;
-    this.projs.push({ id: this.nid++, kind: 'pierre', side: t.side, x: t.x, y: 2.6, z: t.z, sy: 2.6, sx: t.x, sz: t.z, t: 0, dur: 0.3, target: best, flat: R.towerDmg * this.spellMult(this.sides[t.side]) });
+    this.projs.push({ id: this.nid++, kind: 'pierre', side: t.side, x: t.x, y: 2.6, z: t.z, sy: 2.6, sx: t.x, sz: t.z, t: 0, dur: 0.3, target: best, flat: this.#towerDmg(t) });
     this.emit('shot', { kind: 'pierre', x: t.x, z: t.z });
   }
   #acquire(u, d) {
@@ -364,7 +372,7 @@ export class Battle {
     p.x = p.sx + (p.tx - p.sx) * k; p.z = p.sz + (p.tz - p.sz) * k; p.y = p.sy + (0.7 - p.sy) * k + Math.sin(k * Math.PI) * (p.arc || 0.2);
     if (k < 1) return true;
     this.emit('impact', { kind: p.kind, x: p.tx, z: p.tz });
-    if (p.flat) { if (t.hp > 0) this.hurt(t, p.flat, p.side); return false; }
+    if (p.flat) { for (const e of this.units) if (e.side !== p.side && e.hp > 0) { if (e === t) this.hurt(e, p.flat, p.side); else if (Math.hypot(e.x - p.tx, e.z - p.tz) < R.towerSplash) this.hurt(e, p.flat * 0.6, p.side); } return false; }
     const d = UNITS[p.by.type];
     if (d.splash) {
       for (const e of this.units) if (e.side !== p.side && e.hp > 0 && Math.hypot(e.x - p.tx, e.z - p.tz) < d.splash + e.r * 0.5) this.strike(p.by, e, p.dmg, true);

@@ -24,7 +24,7 @@ export class Bot {
       case 'buff': return c.buff === 'count' ? 62 : (c.hero ? 50 : 32 + Math.min(8, mine(c.ref)) * 6);
       case 'global': return c.ref === 'ghall' ? (me.hall.hp / me.hall.maxHp < 0.55 ? 88 : 2) : 40 + b.army(this.side) * 1.2;
       case 'miner': return (left > 120 && me.buildings.length ? 58 : 5) - me.bought * 9 - foe.stats.miners * 2;
-      case 'tower': return b.army(this.side) < b.army(1 - this.side) - 4 ? 60 : 12;
+      case 'tower': { const close = b.units.filter(u => u.side !== this.side && Math.hypot(u.x - me.hall.x, u.z - me.hall.z) < 11).length, up = me.towers.filter(o => o.hp > 0).length; return 22 + Math.min(6, close) * 9 + (b.army(this.side) < b.army(1 - this.side) - 4 ? 20 : 0) - up * 10; }
       default: return me.hall.hp / me.hall.maxHp < 0.7 ? 35 : 3;
     }
   }

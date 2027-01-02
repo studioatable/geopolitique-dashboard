@@ -1,11 +1,13 @@
 // Toutes les données du jeu. Aucune logique ici : sim.js lit ces tables.
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 // ---- Règles du match -------------------------------------------------------
 export const RULES = {
   duration: 300, startGold: 110, hallHp: 7000, homeZ: 13, halfWidth: 6,
   minerHp: 100, minerCarry: 11, minerSpeed: 2.3, mineTime: 1.5, minerRespawn: 7, startMiners: 3, maxMiners: 8,
-  buildTime: 4, towerHp: 1100, towerDmg: 42, towerRange: 6, towerCd: 1.1, maxTowers: 2,
+  buildTime: 4, maxTowers: 2,
+  // Tours : elles se renforcent avec la durée du match, touchent un petit groupe et montent jusqu'au niveau 3.
+  towerBuild: 2, towerHp: 1700, towerDmg: 60, towerRange: 6.8, towerCd: 1, towerSplash: 1.5, towerGrow: 0.3, towerLvl: 0.5, towerMax: 3,
   armyCap: 32, strong: 1.45, weak: 0.75, vsBuilding: 0.2, home: 0.7, homeR: 6, heroTrain: 30, heroFirst: 10,
 };
 export const COST = { building: 100, tower: 100, miner: 70, minerStep: 25, hero: 200, global: 95, snack: 60,
@@ -78,8 +80,8 @@ export const SPELLS = {
 export const UNIT_BUFFS = {
   dmg:   { name: 'Gros bras', stat: 'dmg', val: 0.6, text: '+60 % de dégâts' },
   hp:    { name: 'Triple goûter', stat: 'hp', val: 0.5, text: '+50 % de vie' },
-  haste: { name: 'Café serré', stat: 'haste', val: 0.35, text: '+35 % de vitesse d’attaque' },
-  count: { name: 'Copain bonus', stat: 'count', val: 1, text: '+1 unité à chaque entraînement' },
+  haste: { name: 'Café serré', stat: 'haste', val: 0.35, text: 'Frappe 35 % plus vite' },
+  count: { name: 'Copain bonus', stat: 'count', val: 1, text: '+1 unité par fournée' },
 };
 export const HERO_BUFFS = {
   dmg:   { name: 'Gros bras', stat: 'dmg', val: 0.6, text: '+60 % de dégâts' },
@@ -89,7 +91,7 @@ export const HERO_BUFFS = {
 export const GLOBAL_BUFFS = {
   ghp:    { name: 'Soupe de mamie', text: 'Armée : +20 % de vie' },
   gdmg:   { name: 'Cri de ralliement', text: 'Armée : +15 % de dégâts' },
-  gtrain: { name: 'Coach sportif', text: 'Entraînement 20 % plus rapide' },
+  gtrain: { name: 'Coach sportif', text: 'Entraînement : +20 %' },
   gspell: { name: 'Livre de sorts', text: 'Sorts rechargés 20 % plus vite' },
   ghall:  { name: 'Ravalement', text: 'Le Grand Hall récupère 20 % de sa vie' },
 };
