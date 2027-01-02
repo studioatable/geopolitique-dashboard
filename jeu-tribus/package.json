@@ -1,3 +1,4 @@
-{ "name": "tribus-en-pagaille", "version": "1.1.0", "private": true, "type": "module",
-  "scripts": { "test": "node --test tests/", "tours": "node tests/tours.mjs",
+{ "name": "tribus-en-pagaille", "version": "1.2.0", "private": true, "type": "module",
+  "scripts": { "test": "node --test tests/", "debutant": "node tests/debutant.mjs",
+    "tours": "node tests/tours.mjs",
     "balance": "node tests/balance.mjs", "start": "python3 -m http.server 8123 -d www" } }

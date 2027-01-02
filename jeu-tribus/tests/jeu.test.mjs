@@ -1,4 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { powers, advice, dominant, fearOf } from '../www/js/infos.js'; import { LEARN, START_FORM, MIN_FORM, easyWin } from '../www/js/save.js';
 import { SLOTS, TOWERS } from '../www/js/sim.js';
 import { Battle, TICK } from '../www/js/sim.js'; import { Bot } from '../www/js/ai.js'; import { Store, sanitize, cleanName, CARD_IDS } from '../www/js/save.js';
 import { RULES as R, UNITS, ARENAS, UNIT_BUFFS, SPELLS, HEROES, TROOPS } from '../www/js/data.js';
@@ -62,4 +63,22 @@ test('tours : pose du côté menacé, renfort à la troisième carte, dégâts d
   for (const t of s.towers) t.hp = 10; assert.ok(buy()); assert.equal(s.towers.filter(t => t.lvl === 2).length, 1); assert.ok(s.towers.find(t => t.lvl === 2).hp > 1500);
   for (let i = 0; i < 3; i++) assert.ok(buy()); assert.ok(!buy(), 'au maximum, la carte est refusée et l’or reste'); assert.equal(s.gold, 999);
   const grp = [0, 1, 2].map(i => b.spawn(1, 'cogneur', 3 + i * 0.5, 4)); for (let i = 0; i < 60; i++) b.step(); assert.ok(grp.filter(u => u.hp < u.maxHp).length >= 2);
+});
+
+test('difficulté : le voisin suit les résultats, sans sortir des bornes', () => {
+  const st = { kills: 0, miners: 0, built: 0, spells: 0, heroes: 0 }, s = new Store(mem()); assert.equal(s.nextSkill(), START_FORM); assert.equal(s.learning(), 1);
+  const k = s.nextSkill(); s.finish('normal', 1, st); assert.ok(s.nextSkill() > k); const w = s.nextSkill(); s.finish('normal', 0, st); assert.ok(s.nextSkill() < w); assert.equal(s.s.trophies, 20, 'une défaite coûte 10 trophées pendant l’apprentissage');
+  for (let i = 0; i < 40; i++) s.finish('normal', 0, st); assert.ok(s.nextSkill() >= MIN_FORM); assert.equal(s.learning(), 0); for (let i = 0; i < 80; i++) s.finish('normal', 1, st); assert.equal(s.nextSkill(), 1);
+  const t = s.s.form; s.finish('training', 0, st); assert.equal(s.s.form, t, 'un essai ne change rien');
+  const e = new Store(mem()), f = new Store(mem()); e.finish('normal', 1, st, true); f.finish('normal', 1, st); assert.ok(e.nextSkill() > f.nextSkill()); assert.ok(!easyWin({ over: null }));
+});
+test('difficulté : élève jamais moins bien équipé, ancienne partie reprise, valeur trafiquée bornée', () => {
+  const s = new Store(mem()); for (let i = 0; i < 30; i++) { const o = s.opponent('normal'); for (const id in o.army.levels) assert.ok(o.army.levels[id] <= s.level(id)); }
+  const old = sanitize({ trophies: 300, stats: { play: 25, win: 8 } }); assert.ok(old.form >= START_FORM && old.form < -3); for (const v of [1e9, -1e9, NaN, 'x', null]) { const x = sanitize({ form: v }).form; assert.ok(x >= MIN_FORM && x <= 1); } assert.equal(sanitize({ form: -2.35 }).form, -2.35);
+});
+test('fiches : chaque capacité du moteur est expliquée, les conseils tiennent debout', () => {
+  const keys = ['shield', 'fury', 'whirl', 'knock', 'splash', 'chain', 'slow', 'antiair', 'charge', 'onlyBld', 'siege', 'heal', 'summonCd', 'skill', 'fly'];
+  for (const u of Object.values(UNITS)) if (u.bld) { const p = powers(u.id); assert.equal(p.length, keys.filter(k => u[k]).length, u.id); for (const t of p) assert.ok(!/undefined|NaN|ce qu/.test(t), t); }
+  assert.equal(fearOf('melee'), 'tir'); assert.equal(dominant({ melee: 5, tir: 1, tank: 1 }), 'melee'); assert.equal(dominant({ melee: 1, tir: 0, tank: 0 }), null);
+  const b = mk(); assert.match(advice(b, { melee: 9, tir: 0, tank: 0 }), /0 bâtiment\./); for (const k of ['b:bagarre', 'b:tir', 'b:menagerie']) give(b, k); b.sides[0].stats.gold = b.sides[1].stats.gold = 500; assert.match(advice(b, { melee: 9, tir: 0, tank: 0 }), /mêlée.*tireurs/);
 });

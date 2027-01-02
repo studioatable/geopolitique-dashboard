@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.2.0 (2 janvier 2027)
+
+- Difficulté : le voisin suit tes résultats. Il monte après une victoire, descend après une défaite.
+- Apprentissage sur 10 matchs : voisins calmes, cartes adverses jamais meilleures que les tiennes, 10 trophées perdus au plus par défaite.
+- Entraînement : voisins « endormi » et « correct » nettement plus doux.
+- Nouvel onglet Carnet : règles, 21 fiches de troupes et de héros, comportement des voisins.
+- En combat : troupes ennemies comptées par classe, classe affichée sur les cartes, mention « Bon choix » face à l’armée adverse.
+- Appui long sur une carte : sa fiche s’ouvre et le match attend. Toucher une troupe affiche sa vie et son point faible.
+- Un conseil précis après chaque défaite, calculé sur le match joué.
+- Bords rouges pendant les 30 dernières secondes.
+
 ## 1.1.0 (2 janvier 2027)
 
 - Lumière, matières et visages repris. Les personnages et les façades restent visibles malgré la caméra haute.

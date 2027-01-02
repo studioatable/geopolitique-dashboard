@@ -7,9 +7,10 @@ Le jeu ne contient ni publicité, ni achat, ni compte, ni appel réseau. Les adv
 ## Lancer
 
     npm start        puis ouvrir http://localhost:8123
-    npm test         23 tests du moteur, de la sauvegarde et de l’absence de publicité
+    npm test         26 tests du moteur, de la sauvegarde et de l’absence de publicité
     npm run balance  statistiques d’équilibrage
     npm run tours    compare une tour à 100 pièces d’or, à la seconde voulue
+    npm run debutant suit la carrière d’un débutant simulé, match par match
 
 ## Organisation
 

@@ -18,6 +18,9 @@ const PATHS = {
   eclair: [['path', { d: 'M14 1L4 14h6l-2 9 11-14h-7z', fill: 'currentColor' }]],
   etoile: [['path', { d: 'M12 1.500l3.200 6.800 7.300.9-5.400 5 1.500 7.300-6.600-3.700-6.600 3.700 1.500-7.300-5.400-5 7.300-.9z', fill: 'currentColor' }]],
   plus: [['path', { d: 'M12 20V6M6 11l6-6 6 6', fill: 'none', stroke: 'currentColor', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]],
+  cible: [['circle', { cx: 12, cy: 12, r: 9, fill: 'none', stroke: 'currentColor', 'stroke-width': 3 }], ['circle', { cx: 12, cy: 12, r: 3.4, fill: 'currentColor' }]],
+  bouclier: [['path', { d: 'M12 2l9 3v6c0 6-4 9.500-9 11.500C7 20.500 3 17 3 11V5z', fill: 'currentColor' }]],
+  info: [['path', { d: 'M12 10.500v8.500M12 4.800v.1', fill: 'none', stroke: 'currentColor', 'stroke-width': 4.6, 'stroke-linecap': 'round' }]],
   cadenas: [['path', { d: 'M7 11V8a5 5 0 0 1 10 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': 3 }], ['rect', { x: 4, y: 10, width: 16, height: 11, rx: 3, fill: 'currentColor' }]],
 };
 export function icon(n) { const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); for (const [t, a] of PATHS[n]) { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); s.append(e); } return s; }

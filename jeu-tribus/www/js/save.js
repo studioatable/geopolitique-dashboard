@@ -5,6 +5,11 @@ import { rng } from './sim.js';
 const KEY = 'tribus-en-pagaille.v1', BASES = new Set(Object.values(BASE_UNIT));
 export const CARD_IDS = [...TROOPS, ...HEROES, ...Object.keys(SPELLS)];
 const DAY = 864e5;
+// Difficulté : « form » est l'habileté du prochain voisin. Elle monte après une victoire et descend après une défaite.
+// Le rapport perte / (gain + perte) fixe le taux de victoire visé : 80 % pendant l'apprentissage, 59 % ensuite. Une victoire écrasante compte triple.
+export const LEARN = 10, START_FORM = -5.4, MIN_FORM = -8;
+const FORM = { learn: { up: 0.3, down: 1.2 }, play: { up: 0.35, down: 0.5 } };
+export const formFloor = trophies => Math.min(-1, MIN_FORM + trophies / 300); // un pays lointain garde un minimum de mordant
 const int = (v, min, max, d) => Number.isFinite(v) ? Math.min(max, Math.max(min, Math.floor(v))) : d;
 const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 export const arenaOf = id => (UNITS[id] || SPELLS[id]).arena;
@@ -15,7 +20,7 @@ export const cleanName = s => String(s ?? '').normalize('NFC').replace(/[^\p{L}\
 
 export function fresh() {
   return { v: 1, name: 'Chef', coins: 150, trophies: 0, best: 0, cards: {}, deck: defaultDeck(), heroes: ['barbak'], spells: ['meteore', 'rage'], chests: { bois: 1, or: 0, geant: 0 },
-    freeDay: 0, quest: { day: 0, list: [] }, league: { week: 0, tier: 0, pts: 0 }, ranked: 0, stats: { play: 0, win: 0, streak: 0, bestStreak: 0 }, crowns: 0,
+    freeDay: 0, quest: { day: 0, list: [] }, league: { week: 0, tier: 0, pts: 0 }, ranked: 0, stats: { play: 0, win: 0, streak: 0, bestStreak: 0 }, form: START_FORM, crowns: 0,
     opt: { music: true, sfx: true, shake: true, speed: 1, quality: 'auto' }, tuto: false };
 }
 function defaultDeck() { return Object.keys(BUILDINGS).flatMap(b => TROOPS.filter(u => UNITS[u].bld === b && !BASES.has(u)).slice(0, 2)); }
@@ -43,6 +48,7 @@ export function sanitize(raw) {
   const l = obj(r.league); s.league = { week: int(l.week, 0, 1e6, 0), tier: int(l.tier, 0, LEAGUES.length - 1, 0), pts: int(l.pts, 0, 99999, 0) };
   s.ranked = int(r.ranked, 0, 99999, 0); s.crowns = int(r.crowns, 0, 2, 0);
   for (const k of Object.keys(s.stats)) s.stats[k] = int(obj(r.stats)[k], 0, 1e7, 0);
+  s.form = Number.isFinite(r.form) ? Math.min(1, Math.max(MIN_FORM, r.form)) : s.stats.play ? Math.min(0, Math.max(START_FORM, -4.5 + s.trophies / 500)) : START_FORM; // partie d'une ancienne version
   const o = obj(r.opt); for (const k of ['music', 'sfx', 'shake']) if (typeof o[k] === 'boolean') s.opt[k] = o[k];
   s.opt.speed = o.speed === 2 ? 2 : 1; if (['auto', 'haute', 'basse'].includes(o.quality)) s.opt.quality = o.quality;
   s.tuto = r.tuto === true; return s;
@@ -73,6 +79,8 @@ export class Store {
   upInfo(id) { const l = this.level(id), q = this.s.cards[id]?.n || 0; if (l >= MAX_LEVEL) return { max: true, lvl: l, have: q }; const need = Math.max(1, Math.round(UP_CARDS[l - 1] * (RARITY_WEIGHT[rarityOf(id)] ** 0.5))), cost = UP_COINS[l - 1]; return { lvl: l, have: q, need, cost, ok: q >= need && this.s.coins >= cost }; }
   army() { const levels = {}; for (const id of CARD_IDS) levels[id] = this.level(id); return { levels, deck: this.s.deck.filter(d => this.owned(d)), heroes: this.s.heroes.slice(), spells: this.s.spells.slice(), hallLevel: this.hallLevel(), perks: [] }; }
   hallLevel() { return Math.min(MAX_LEVEL, 1 + Math.floor((this.chief().lvl - 1) / 2)); }
+  learning() { return this.s.stats.play < LEARN ? this.s.stats.play + 1 : 0; }
+  nextSkill() { return Math.min(1, Math.max(this.s.form, formFloor(this.s.trophies))); }
   rankedOpen() { return this.chief().lvl >= RANKED_LEVEL; }
 
   // ---- Actions ----
@@ -133,18 +141,19 @@ export class Store {
     const levels = {}; for (const id of CARD_IDS) levels[id] = Math.max(1, Math.min(MAX_LEVEL, Math.round(avg + (r() - 0.5) * 1.6)));
     const deck = Object.keys(BUILDINGS).flatMap(b => ids.filter(u => UNITS[u]?.bld === b && !BASES.has(u)).sort(() => r() - 0.5).slice(0, 2));
     const take = (pool, n) => { const p = pool.filter(x => ids.includes(x)).sort(() => r() - 0.5); return p.slice(0, n); };
-    const skill = mode === 'training' ? { facile: -1.5, moyen: 0.3, difficile: 1 }[level] ?? 0.45 : Math.min(1, ([-3, -2.2, -1.5, -1, -0.6][this.s.stats.play] ?? -0.3) + this.s.trophies / 1300 + Math.min(0.15, this.s.stats.streak * 0.03) + (mode === 'ranked' ? 0.25 : 0));
-    if (this.s.stats.play < 2 && mode !== 'training') for (const k in levels) levels[k] = 1;
+    const skill = mode === 'training' ? { facile: -6, moyen: -2.5, difficile: 0.6 }[level] ?? -2.5 : Math.min(1, this.nextSkill() + (mode === 'ranked' ? 0.5 : 0));
+    if (this.s.stats.play < LEARN && mode !== 'training') for (const k in levels) levels[k] = Math.min(levels[k], this.level(k)); // jamais mieux équipé que l'élève
     return { name: BOT_NAMES[Math.floor(r() * BOT_NAMES.length)], skill, trophies: Math.max(0, this.s.trophies + Math.round((r() - 0.5) * 40)), army: { levels, deck, heroes: take(HEROES, 2), spells: take(Object.keys(SPELLS), 2), hallLevel: me.hallLevel, perks: [] } };
   }
-  finish(mode, win, st) { // win : 1 victoire, 0 défaite, -1 égalité
+  finish(mode, win, st, easy = false) { // win : 1 victoire, 0 défaite, -1 égalité
     const s = this.s, res = { mode, win, trophies: 0, coins: 0, chest: null, arenaUp: null, league: 0, ranked: 0 }, before = this.bestArena();
     s.stats.play++; this.progress('play'); this.progress('miners', st.miners); this.progress('kills', st.kills); this.progress('build', st.built); this.progress('spell', st.spells); this.progress('hero', st.heroes);
     if (win === 1) { s.stats.win++; s.stats.streak++; s.stats.bestStreak = Math.max(s.stats.bestStreak, s.stats.streak); this.progress('win'); } else if (win === 0) s.stats.streak = 0;
     if (mode !== 'training') {
+      const f = s.stats.play <= LEARN ? FORM.learn : FORM.play; if (win >= 0) s.form = Math.min(1, Math.max(MIN_FORM, Math.max(s.form, formFloor(s.trophies)) + (win ? f.up * (easy ? 3 : 1) : -f.down)));
       res.coins = win === 1 ? 45 + 6 * this.arena() : 15; res.league = win === 1 ? 10 + Math.min(10, (s.stats.streak - 1) * 2) : win === 0 ? 2 : 5; s.league.pts += res.league;
       if (mode === 'ranked') { res.ranked = win === 1 ? 20 : win === 0 ? -Math.min(12, s.ranked) : 0; s.ranked += res.ranked; if (win === 1) res.coins += 30; }
-      else if (win === 1) res.trophies = 30; else if (win === 0) res.trophies = -Math.min(20, s.trophies - ARENAS[this.arena()].at);
+      else if (win === 1) res.trophies = 30; else if (win === 0) res.trophies = -Math.min(s.stats.play <= LEARN ? 10 : 20, s.trophies - ARENAS[this.arena()].at);
       s.trophies += res.trophies; s.best = Math.max(s.best, s.trophies);
       if (win === 1) { s.crowns++; res.chest = s.crowns >= 3 ? 'or' : 'bois'; if (s.crowns >= 3) s.crowns = 0; }
       if (this.bestArena() > before) { res.arenaUp = this.bestArena(); s.chests.geant++; }
@@ -154,3 +163,5 @@ export class Store {
 }
 export function unlocked(s, id) { let a = 0; ARENAS.forEach((x, k) => { if (s.best >= x.at) a = k; }); return arenaOf(id) <= a || (s.cards[id]?.lvl || 0) > 0; }
 function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(16).padStart(8, '0'); }
+// Victoire écrasante : Hall presque intact et KO en moins de 110 s.
+export const easyWin = b => b.over?.winner === 0 && b.over.ko && b.over.hall[0] > 0.9 && b.over.t < 110;
